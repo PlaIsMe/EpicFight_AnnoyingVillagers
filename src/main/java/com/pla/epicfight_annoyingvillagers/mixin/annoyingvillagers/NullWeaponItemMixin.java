@@ -1,7 +1,7 @@
 package com.pla.epicfight_annoyingvillagers.mixin.annoyingvillagers;
 
-import com.pla.annoyingvillagers.item.NullWeaponItem;
-import com.pla.annoyingvillagers.util.VanillaWeaponAbilityUtil;
+import com.pla.herobrine_vessels.item.NullWeaponItem;
+import com.pla.annoyinglib.util.VanillaWeaponAbilityUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;

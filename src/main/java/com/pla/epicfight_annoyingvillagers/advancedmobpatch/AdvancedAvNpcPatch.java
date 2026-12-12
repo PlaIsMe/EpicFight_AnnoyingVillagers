@@ -2,13 +2,11 @@ package com.pla.epicfight_annoyingvillagers.advancedmobpatch;
 
 import com.hm.efn.gameasset.animations.EFNDualSwordAnimations;
 import com.hm.efn.gameasset.animations.EFNSwordAnimations;
-import com.pla.annoyingvillagers.clazz.AVNpc;
-import com.pla.annoyingvillagers.entity.LowHerobrineCloneEntity;
-import com.pla.annoyingvillagers.entity.LowShadowHerobrineCloneEntity;
+import com.pla.annoyinglib.clazz.AVNpc;
 import com.pla.annoyingvillagers.entity.goal.RandomCombatJumpGoal;
-import com.pla.annoyingvillagers.entity.goal.RigAnimatedMeleeAttackGoal;
-import com.pla.annoyingvillagers.entity.goal.RigShieldGuardGoal;
-import com.pla.annoyingvillagers.rig.RigAnimationController;
+import com.pla.annoyinglib.entity.goal.RigAnimatedMeleeAttackGoal;
+import com.pla.annoyinglib.entity.goal.RigShieldGuardGoal;
+import com.pla.annoyinglib.rig.RigAnimationController;
 import com.pla.epicfight_annoyingvillagers.capabilities.AVWeaponCapabilityPresets;
 import com.pla.epicfight_annoyingvillagers.capabilities.WeaponCapabilityPresetTracking;
 import com.pla.epicfight_annoyingvillagers.compat.combat_evolution.CombatEvolutionBehaviorProvider;
@@ -78,16 +76,10 @@ public class AdvancedAvNpcPatch<T extends PathfinderMob> extends AdvancedMobPatc
 
     @Override
     protected boolean isUtilityActionActive() {
-        // Some non-goal AV actions (such as Reaper's dragon summon) still own a rig action window.
         if (RigAnimationController.hasActiveAnimation(this.getOriginal())) return true;
         if (this.getOriginal() instanceof AVNpc npc
                 && (npc.isLocked() || npc.isRecoveryActionActive() || npc.isHealing() || npc.isUsingItem() || npc.isRecoveryDigging() || npc.isSleeping()
                 || RigAnimationController.hasActiveAnimation(npc))) {
-            return true;
-        }
-        if (this.getOriginal() instanceof LowHerobrineCloneEntity clone && clone.isHealing()) return true;
-        if (this.getOriginal() instanceof LowShadowHerobrineCloneEntity clone
-                && (clone.isSacrificing() || clone.isHealing())) {
             return true;
         }
         // Include the recovery frames of atomic item uses after their goal stops.
@@ -474,7 +466,6 @@ public class AdvancedAvNpcPatch<T extends PathfinderMob> extends AdvancedMobPatc
             this.currentCompositeMotion = LivingMotions.RUN;
         } else if (mob.isAggressive() && this.currentLivingMotion == LivingMotions.WALK) {
             // AdvancedChasingGoal marks every advanced mob aggressive while chasing,
-            // including HerobrineMob subclasses which are not AVNpc instances.
             this.currentLivingMotion = LivingMotions.CHASE;
             this.currentCompositeMotion = LivingMotions.CHASE;
         }

@@ -1,5 +1,5 @@
 {
-  "renderer": "annoyingvillagers:diamond_bolt",
+  "renderer": "epicfight_annoyingvillagers:diamond_bolt",
   "trail": {
     "color": [51, 235, 203],
     "begin_pos": [0.0, 0.0, -0.8],

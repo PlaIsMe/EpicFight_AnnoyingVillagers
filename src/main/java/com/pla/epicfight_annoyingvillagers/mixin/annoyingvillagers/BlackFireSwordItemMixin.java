@@ -1,7 +1,7 @@
 package com.pla.epicfight_annoyingvillagers.mixin.annoyingvillagers;
 
 import com.pla.annoyingvillagers.item.BlackFireSwordItem;
-import com.pla.annoyingvillagers.util.CommonUtil;
+import com.pla.annoyinglib.util.CommonUtil;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;

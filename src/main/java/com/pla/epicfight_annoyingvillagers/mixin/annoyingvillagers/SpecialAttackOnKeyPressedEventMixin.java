@@ -1,14 +1,14 @@
 package com.pla.epicfight_annoyingvillagers.mixin.annoyingvillagers;
 
+import com.pla.herobrine_vessels.init.HerobrineVesselsModItems;
 import com.hm.efn.gameasset.animations.EFNSwordAnimations;
 import com.pla.annoyingvillagers.entity.BlackFireEntity;
 import com.pla.annoyingvillagers.entity.ElectricPhaseEntity;
-import com.pla.annoyingvillagers.entity.HerobrineDragonEntity;
+import com.pla.herobrine_vessels.entity.HerobrineDragonEntity;
 import com.pla.annoyingvillagers.event.SpecialAttackOnKeyPressedEvent;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
-import com.pla.annoyingvillagers.item.HerobrineEnderEyeItem;
+import com.pla.herobrine_vessels.item.HerobrineEnderEyeItem;
 import com.pla.annoyingvillagers.item.HookGunItem;
-import com.pla.annoyingvillagers.item.TransporterFragmentItem;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVAnimations;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVSkills;
 import com.pla.epicfight_annoyingvillagers.gameasset.AnimsAVAxe;
@@ -112,26 +112,8 @@ public abstract class SpecialAttackOnKeyPressedEventMixin {
         ci.cancel();
     }
 
-    @Inject(method = "playPortalSummonAnimation", at = @At("HEAD"), cancellable = true)
-    private static void playPortalSummonAnimation(Player player, CallbackInfo ci) {
-        LivingEntityPatch<?> freshPatch = EpicFightCapabilities.getEntityPatch(player, LivingEntityPatch.class);
-        if (freshPatch != null) {
-            freshPatch.playAnimationSynchronized(AVAnimations.PORTAL_SUMMON, 0.0F);
-        }
-        ci.cancel();
-    }
-
-    @Inject(method = "playSinglePortalSummonAnimation", at = @At("HEAD"), cancellable = true)
-    private static void playSinglePortalSummonAnimation(Player player, CallbackInfo ci) {
-        LivingEntityPatch<?> freshPatch = EpicFightCapabilities.getEntityPatch(player, LivingEntityPatch.class);
-        if (freshPatch != null) {
-            freshPatch.playAnimationSynchronized(AVAnimations.POINT_LEFT_HAND_TOWARD, 0.0F);
-        }
-        ci.cancel();
-    }
-
     // The AV hook has no crosshair argument; capture it at its execute call site.
-    @Redirect(method = "execute", at = @At(value = "INVOKE", target = "Lcom/pla/annoyingvillagers/event/SpecialAttackOnKeyPressedEvent;addEfmSpecialAttackCompat(Lnet/minecraft/world/entity/Entity;)V"))
+    @Redirect(method = "execute", at = @At(value = "INVOKE", target = "Lcom/pla/annoyingvillagers/event/SpecialAttackOnKeyPressedEvent;addVanillaSpecialAttack(Lnet/minecraft/world/entity/Entity;)V"))
     private static void addEfmSpecialAttackCompat(Entity target, LevelAccessor world, Entity entity, Vec3 crosshairTarget) {
         epicfightAnnoyingVillagers$specialAttack(target, crosshairTarget);
     }
@@ -149,20 +131,6 @@ public abstract class SpecialAttackOnKeyPressedEventMixin {
                         if (!player.level().isClientSide() && HookGunItem.tryBindFromSpecialAttack(player)) {
                             SpecialAttackOnKeyPressedEvent.playHookGunBindAnimationAfterHandRefresh(player);
                             return;
-                        }
-                    }
-
-                    if (entity instanceof Player) {
-                        Player player = (Player)entity;
-                        if (!player.level().isClientSide()) {
-                            TransporterFragmentItem.UseResult transporterUseResult = TransporterFragmentItem.tryUseSpecialAttack(player, crosshairTarget);
-                            if (transporterUseResult.consumed()) {
-                                if (transporterUseResult.activated()) {
-                                    SpecialAttackOnKeyPressedEvent.playTransporterFragmentAnimation(player, transporterUseResult.mode());
-                                }
-
-                                return;
-                            }
                         }
                     }
 
@@ -228,29 +196,6 @@ public abstract class SpecialAttackOnKeyPressedEventMixin {
                     if (!(entity.level() instanceof ServerLevel) || dynamicAnimation == Animations.EMPTY_ANIMATION) {
                         if (entity instanceof Player) {
                             Player player = (Player)entity;
-                            if (!player.level().isClientSide() && !player.getMainHandItem().getItem().equals(AnnoyingVillagersModItems.HEROBRINE_ENDER_EYE.get()) && !player.getOffhandItem().getItem().equals(AnnoyingVillagersModItems.HEROBRINE_ENDER_EYE.get())) {
-                                player.getInventory().items.stream().filter((s) -> !s.isEmpty() && s.is((Item)AnnoyingVillagersModItems.HEROBRINE_ENDER_EYE.get())).findFirst().map((stack) -> {
-                                    Item patt9050$temp = stack.getItem();
-                                    if (patt9050$temp instanceof HerobrineEnderEyeItem herobrineEnderEyeItem) {
-                                        ItemCooldowns cooldowns = player.getCooldowns();
-                                        if (cooldowns.isOnCooldown(herobrineEnderEyeItem)) {
-                                            return false;
-                                        } else {
-                                            HerobrineEnderEyeItem.spawnAndShootDarkObPillars((ServerLevel)player.level(), player, 10);
-                                            player.getCooldowns().addCooldown(herobrineEnderEyeItem, 40);
-                                            stack.hurtAndBreak(5, player, (p) -> {
-                                            });
-                                            return true;
-                                        }
-                                    } else {
-                                        return false;
-                                    }
-                                });
-                            }
-                        }
-
-                        if (entity instanceof Player) {
-                            Player player = (Player)entity;
                             ItemStack holdingItem = player.getMainHandItem();
                             ItemStack offHandItem = player.getOffhandItem();
                             if (holdingItem.getItem().equals(AnnoyingVillagersModItems.BLUE_DEMON_TRIDENT.get()) && entity.level() instanceof ServerLevel) {
@@ -275,7 +220,7 @@ public abstract class SpecialAttackOnKeyPressedEventMixin {
                                 return;
                             }
 
-                            if (holdingItem.getItem().equals(AnnoyingVillagersModItems.ENDER_AEGIS.get()) && entity.level() instanceof ServerLevel) {
+                            if (holdingItem.getItem().equals(HerobrineVesselsModItems.ENDER_AEGIS.get()) && entity.level() instanceof ServerLevel) {
                                 livingEntityPatch.playAnimationSynchronized(AnimsEnderAegis.ENDER_AEGIS_SPECIAL, 0.0F);
                                 return;
                             }
@@ -285,7 +230,7 @@ public abstract class SpecialAttackOnKeyPressedEventMixin {
                                 return;
                             }
 
-                            if (holdingItem.getItem().equals(AnnoyingVillagersModItems.ENDER_GLAIVE.get()) && entity.level() instanceof ServerLevel) {
+                            if (holdingItem.getItem().equals(HerobrineVesselsModItems.ENDER_GLAIVE.get()) && entity.level() instanceof ServerLevel) {
                                 boolean success = false;
                                 PlayerPatch<?> playerPatch = (PlayerPatch)EpicFightCapabilities.getEntityPatch(player, PlayerPatch.class);
                                 if (playerPatch instanceof ServerPlayerPatch) {
@@ -311,7 +256,7 @@ public abstract class SpecialAttackOnKeyPressedEventMixin {
                                 return;
                             }
 
-                            if (holdingItem.getItem().equals(AnnoyingVillagersModItems.DEMONIAC_VOLTAGE_REAVER.get()) && entity.level() instanceof ServerLevel && holdingItem.getTag() != null && !holdingItem.getTag().getBoolean("SnakeAnimation")) {
+                            if (holdingItem.getItem().equals(HerobrineVesselsModItems.DEMONIAC_VOLTAGE_REAVER.get()) && entity.level() instanceof ServerLevel && holdingItem.getTag() != null && !holdingItem.getTag().getBoolean("SnakeAnimation")) {
                                 boolean success = false;
                                 PlayerPatch<?> playerPatch = (PlayerPatch)EpicFightCapabilities.getEntityPatch(player, PlayerPatch.class);
                                 if (playerPatch instanceof ServerPlayerPatch) {
@@ -337,7 +282,7 @@ public abstract class SpecialAttackOnKeyPressedEventMixin {
                                 return;
                             }
 
-                            if (holdingItem.getItem().equals(AnnoyingVillagersModItems.OBSIDIAN_SLEDGEHAMMER.get()) && entity.level() instanceof ServerLevel) {
+                            if (holdingItem.getItem().equals(HerobrineVesselsModItems.OBSIDIAN_SLEDGEHAMMER.get()) && entity.level() instanceof ServerLevel) {
                                 boolean success = false;
                                 PlayerPatch<?> playerPatch = (PlayerPatch)EpicFightCapabilities.getEntityPatch(player, PlayerPatch.class);
                                 if (playerPatch instanceof ServerPlayerPatch) {
@@ -363,7 +308,7 @@ public abstract class SpecialAttackOnKeyPressedEventMixin {
                                 return;
                             }
 
-                            if (holdingItem.getItem().equals(AnnoyingVillagersModItems.ENDER_SLAYER_SCYTHE.get())) {
+                            if (holdingItem.getItem().equals(HerobrineVesselsModItems.ENDER_SLAYER_SCYTHE.get())) {
                                 Level scytheLevel = entity.level();
                                 if (scytheLevel instanceof ServerLevel) {
                                     ServerLevel serverLevel = (ServerLevel)scytheLevel;
@@ -395,7 +340,7 @@ public abstract class SpecialAttackOnKeyPressedEventMixin {
                                 }
                             }
 
-                            if (holdingItem.getItem().equals(AnnoyingVillagersModItems.NULL_WEAPON.get()) && entity.level() instanceof ServerLevel) {
+                            if (holdingItem.getItem().equals(HerobrineVesselsModItems.NULL_WEAPON.get()) && entity.level() instanceof ServerLevel) {
                                 PlayerPatch<?> playerPatch = (PlayerPatch)EpicFightCapabilities.getEntityPatch(player, PlayerPatch.class);
                                 if (playerPatch instanceof ServerPlayerPatch) {
                                     ServerPlayerPatch serverPlayerPatch = (ServerPlayerPatch)playerPatch;
@@ -410,7 +355,7 @@ public abstract class SpecialAttackOnKeyPressedEventMixin {
                                 return;
                             }
 
-                            if (holdingItem.getItem().equals(AnnoyingVillagersModItems.OBSIDIAN_WEAPON.get()) && entity.level() instanceof ServerLevel) {
+                            if (holdingItem.getItem().equals(HerobrineVesselsModItems.OBSIDIAN_WEAPON.get()) && entity.level() instanceof ServerLevel) {
                                 boolean success = false;
                                 PlayerPatch<?> playerPatch = (PlayerPatch)EpicFightCapabilities.getEntityPatch(player, PlayerPatch.class);
                                 if (playerPatch instanceof ServerPlayerPatch) {
@@ -435,7 +380,7 @@ public abstract class SpecialAttackOnKeyPressedEventMixin {
                                 return;
                             }
 
-                            if (holdingItem.getItem().equals(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_WEAPON.get()) && entity.level() instanceof ServerLevel) {
+                            if (holdingItem.getItem().equals(HerobrineVesselsModItems.SHADOW_OBSIDIAN_WEAPON.get()) && entity.level() instanceof ServerLevel) {
                                 boolean success = false;
                                 PlayerPatch<?> playerPatch = (PlayerPatch)EpicFightCapabilities.getEntityPatch(player, PlayerPatch.class);
                                 if (playerPatch instanceof ServerPlayerPatch) {
@@ -460,7 +405,7 @@ public abstract class SpecialAttackOnKeyPressedEventMixin {
                                 return;
                             }
 
-                            if (holdingItem.getItem().equals(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_PILLAR.get()) && entity.level() instanceof ServerLevel) {
+                            if (holdingItem.getItem().equals(HerobrineVesselsModItems.SHADOW_OBSIDIAN_PILLAR.get()) && entity.level() instanceof ServerLevel) {
                                 boolean success = false;
                                 PlayerPatch<?> playerPatch = (PlayerPatch)EpicFightCapabilities.getEntityPatch(player, PlayerPatch.class);
                                 if (playerPatch instanceof ServerPlayerPatch) {
@@ -485,8 +430,8 @@ public abstract class SpecialAttackOnKeyPressedEventMixin {
                                 return;
                             }
 
-                            if (holdingItem.getItem().equals(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_SWORD.get()) && entity.level() instanceof ServerLevel) {
-                                if (offHandItem.getItem().equals(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_SWORD.get())) {
+                            if (holdingItem.getItem().equals(HerobrineVesselsModItems.SHADOW_OBSIDIAN_SWORD.get()) && entity.level() instanceof ServerLevel) {
+                                if (offHandItem.getItem().equals(HerobrineVesselsModItems.SHADOW_OBSIDIAN_SWORD.get())) {
                                     livingEntityPatch.playAnimationSynchronized(AnimsObsidianWeapon.SHADOW_OBSIDIAN_SWORD_DUAL_SPECIAL, 0.0F);
                                 } else {
                                     livingEntityPatch.playAnimationSynchronized(AnimsObsidianWeapon.OBSIDIAN_WEAPON_SPECIAL, 0.0F);
@@ -495,12 +440,12 @@ public abstract class SpecialAttackOnKeyPressedEventMixin {
                                 return;
                             }
 
-                            if ((holdingItem.getItem().equals(AnnoyingVillagersModItems.HEROBRINE_ENDER_EYE.get()) || offHandItem.getItem().equals(AnnoyingVillagersModItems.HEROBRINE_ENDER_EYE.get())) && entity.level() instanceof ServerLevel) {
+                            if ((holdingItem.getItem().equals(HerobrineVesselsModItems.HEROBRINE_ENDER_EYE.get()) || offHandItem.getItem().equals(HerobrineVesselsModItems.HEROBRINE_ENDER_EYE.get())) && entity.level() instanceof ServerLevel) {
                                 livingEntityPatch.playAnimationSynchronized(AnimsObsidianWeapon.OBSIDIAN_MACHINE_GUN, 0.0F);
-                                if (player.getMainHandItem().getItem().equals(AnnoyingVillagersModItems.HEROBRINE_ENDER_EYE.get())) {
+                                if (player.getMainHandItem().getItem().equals(HerobrineVesselsModItems.HEROBRINE_ENDER_EYE.get())) {
                                     player.getMainHandItem().hurtAndBreak(10, player, (p) -> {
                                     });
-                                } else if (player.getOffhandItem().getItem().equals(AnnoyingVillagersModItems.HEROBRINE_ENDER_EYE.get())) {
+                                } else if (player.getOffhandItem().getItem().equals(HerobrineVesselsModItems.HEROBRINE_ENDER_EYE.get())) {
                                     player.getOffhandItem().hurtAndBreak(10, player, (p) -> {
                                     });
                                 }

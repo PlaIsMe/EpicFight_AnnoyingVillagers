@@ -1,8 +1,8 @@
 package com.pla.epicfight_annoyingvillagers.client.engine;
 
+import com.pla.herobrine_vessels.init.HerobrineVesselsModItems;
 import com.google.gson.JsonElement;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import com.pla.epicfight_annoyingvillagers.gameasset.AnimsObsidianWeapon;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.InteractionHand;
@@ -38,7 +38,7 @@ public class RenderShadowObsidianPillar extends RenderItemBase {
                                  int packedLight,
                                  float partialTicks) {
         if (livingEntityPatch != null) {
-            if (stack.is(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_PILLAR.get())) {
+            if (stack.is(HerobrineVesselsModItems.SHADOW_OBSIDIAN_PILLAR.get())) {
                 OpenMatrix4f openmatrix4fmainHand = new OpenMatrix4f(this.getCorrectionMatrix(livingEntityPatch, hand, poses));
                 AnimationPlayer animationPlayer = Objects.requireNonNull(livingEntityPatch.getAnimator().getPlayerFor(null));
                 AssetAccessor<? extends StaticAnimation> dynamicAnimation = animationPlayer.getRealAnimation();
@@ -62,7 +62,7 @@ public class RenderShadowObsidianPillar extends RenderItemBase {
                         || dynamicAnimation.get() instanceof ExecutionAttackAnimation) && entityState.getLevel() > 1)
                         || dynamicAnimation == AnimsObsidianWeapon.SHADOW_OBSIDIAN_SWORD_DUAL_INNATE
                         || dynamicAnimation == AnimsObsidianWeapon.SHADOW_OBSIDIAN_PILLAR_DUAL_INNATE) {
-                    itemstack = new ItemStack(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_BURST.get());
+                    itemstack = new ItemStack(HerobrineVesselsModItems.SHADOW_OBSIDIAN_BURST.get());
                     itemstack.getOrCreateTag().putBoolean("foil", stack.isEnchanted());
                     poseStack.pushPose();
                     MathUtils.mulStack(poseStack, openmatrix4fmainHand);

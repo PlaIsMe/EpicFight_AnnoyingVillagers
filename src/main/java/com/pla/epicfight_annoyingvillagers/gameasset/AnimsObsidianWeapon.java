@@ -1,10 +1,16 @@
 package com.pla.epicfight_annoyingvillagers.gameasset;
 
+import com.pla.herobrine_vessels.item.ShadowObsidianWeaponItem;
+import com.pla.herobrine_vessels.item.ShadowObsidianSwordItem;
+import com.pla.herobrine_vessels.item.ShadowObsidianPillarItem;
+import com.pla.herobrine_vessels.item.ObsidianWeaponItem;
+import com.pla.herobrine_vessels.item.HerobrineEnderEyeItem;
+import com.pla.annoyinglib.entity.BlockProjectileEntity;
+import com.pla.herobrine_vessels.init.HerobrineVesselsModBlocks;
 import com.pla.epicfight_annoyingvillagers.EpicFightAnnoyingVillagers;
-import com.pla.annoyingvillagers.block.ObsidianBlock;
-import com.pla.annoyingvillagers.block.ShadowObsidianBlock;
+import com.pla.herobrine_vessels.block.ObsidianBlock;
+import com.pla.herobrine_vessels.block.ShadowObsidianBlock;
 import com.pla.annoyingvillagers.entity.*;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModBlocks;
 import com.pla.annoyingvillagers.item.*;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import com.pla.epicfight_annoyingvillagers.util.EpicFightHerobrineUtil;
@@ -146,8 +152,6 @@ public class AnimsObsidianWeapon {
                                 AnimationEvent.InTimeEvent.create(0.1F, ((livingEntityPatch, assetAccessor, animationParameters) -> {
                                     if (livingEntityPatch.getOriginal() instanceof Player player) {
                                         HerobrineEnderEyeItem.startShadowObsidianMachineGun((ServerLevel) player.level(), player);
-                                    } else if (livingEntityPatch.getOriginal() instanceof ShadowHerobrineEntity shadowHerobrineEntity) {
-                                        shadowHerobrineEntity.setObsidianMachineGunTick();
                                     }
                                 }), AnimationEvent.Side.SERVER)
                         ));
@@ -545,29 +549,15 @@ public class AnimsObsidianWeapon {
         );
     }
 
-    private static boolean isShadowObsidianMob(LivingEntity livingEntity) {
-        return livingEntity instanceof ShadowHerobrineEntity
-                || livingEntity instanceof ShadowHerobrineCloneEntity
-                || livingEntity instanceof LowShadowHerobrineCloneEntity
-                || livingEntity instanceof Herobrine7Entity
-                || livingEntity instanceof ArmoredHerobrineEntity;
-    }
-
-    private static BlockState shadowObsidianBlock(LivingEntity livingEntity) {
-        return AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
-                .defaultBlockState()
-                .setValue(ShadowObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
-    }
-
     private static BlockState shadowObsidianMiddlePillar(LivingEntity livingEntity) {
-        return AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_MIDDLE_PILLAR.get()
+        return HerobrineVesselsModBlocks.SHADOW_OBSIDIAN_MIDDLE_PILLAR.get()
                 .defaultBlockState()
                 .setValue(ObsidianBlock.FROM_PLAYER, livingEntity instanceof Player)
                 .setValue(BlockStateProperties.HORIZONTAL_FACING, livingEntity.getDirection());
     }
 
     private static BlockState obsidianBlock(LivingEntity livingEntity) {
-        return AnnoyingVillagersModBlocks.OBSIDIAN_BLOCK.get()
+        return HerobrineVesselsModBlocks.OBSIDIAN_BLOCK.get()
                 .defaultBlockState()
                 .setValue(ObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
     }
@@ -580,11 +570,11 @@ public class AnimsObsidianWeapon {
                     if (weapon instanceof ShadowObsidianWeaponItem || weapon instanceof ObsidianWeaponItem) {
                         BlockState obsidian;
                         if (weapon instanceof ShadowObsidianWeaponItem) {
-                            obsidian = AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ShadowObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         } else {
-                            obsidian = AnnoyingVillagersModBlocks.OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         }
@@ -604,11 +594,11 @@ public class AnimsObsidianWeapon {
                     if (weapon instanceof ShadowObsidianWeaponItem || weapon instanceof ObsidianWeaponItem) {
                         BlockState obsidian;
                         if (weapon instanceof ShadowObsidianWeaponItem) {
-                            obsidian = AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ShadowObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         } else {
-                            obsidian = AnnoyingVillagersModBlocks.OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         }
@@ -628,11 +618,11 @@ public class AnimsObsidianWeapon {
                     if (weapon instanceof ShadowObsidianWeaponItem || weapon instanceof ObsidianWeaponItem) {
                         BlockState obsidian;
                         if (weapon instanceof ShadowObsidianWeaponItem) {
-                            obsidian = AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ShadowObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         } else {
-                            obsidian = AnnoyingVillagersModBlocks.OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         }
@@ -652,11 +642,11 @@ public class AnimsObsidianWeapon {
                     if (weapon instanceof ShadowObsidianWeaponItem || weapon instanceof ObsidianWeaponItem) {
                         BlockState obsidian;
                         if (weapon instanceof ShadowObsidianWeaponItem) {
-                            obsidian = AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ShadowObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         } else {
-                            obsidian = AnnoyingVillagersModBlocks.OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         }
@@ -676,11 +666,11 @@ public class AnimsObsidianWeapon {
                     if (weapon instanceof ShadowObsidianWeaponItem || weapon instanceof ObsidianWeaponItem) {
                         BlockState obsidian;
                         if (weapon instanceof ShadowObsidianWeaponItem) {
-                            obsidian = AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ShadowObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         } else {
-                            obsidian = AnnoyingVillagersModBlocks.OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         }
@@ -700,11 +690,11 @@ public class AnimsObsidianWeapon {
                     if (weapon instanceof ShadowObsidianWeaponItem || weapon instanceof ObsidianWeaponItem) {
                         BlockState obsidian;
                         if (weapon instanceof ShadowObsidianWeaponItem) {
-                            obsidian = AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ShadowObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         } else {
-                            obsidian = AnnoyingVillagersModBlocks.OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         }
@@ -722,11 +712,11 @@ public class AnimsObsidianWeapon {
                     if (weapon instanceof ShadowObsidianWeaponItem || weapon instanceof ObsidianWeaponItem) {
                         BlockState obsidian;
                         if (weapon instanceof ShadowObsidianWeaponItem) {
-                            obsidian = AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ShadowObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         } else {
-                            obsidian = AnnoyingVillagersModBlocks.OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         }
@@ -756,11 +746,11 @@ public class AnimsObsidianWeapon {
                     if (weapon instanceof ShadowObsidianWeaponItem || weapon instanceof ObsidianWeaponItem) {
                         BlockState obsidian;
                         if (weapon instanceof ShadowObsidianWeaponItem) {
-                            obsidian = AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ShadowObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         } else {
-                            obsidian = AnnoyingVillagersModBlocks.OBSIDIAN_BLOCK.get()
+                            obsidian = HerobrineVesselsModBlocks.OBSIDIAN_BLOCK.get()
                                     .defaultBlockState()
                                     .setValue(ObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                         }
@@ -792,19 +782,17 @@ public class AnimsObsidianWeapon {
                     Item weapon = livingEntity.getMainHandItem().getItem();
                     BlockState obsidian;
                     if (weapon instanceof ShadowObsidianWeaponItem) {
-                        obsidian = AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
+                        obsidian = HerobrineVesselsModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
                                 .defaultBlockState()
                                 .setValue(ShadowObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                     } else if (weapon instanceof ShadowObsidianPillarItem) {
-                        obsidian = AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_LONG_PILLAR.get()
+                        obsidian = HerobrineVesselsModBlocks.SHADOW_OBSIDIAN_LONG_PILLAR.get()
                                 .defaultBlockState()
                                 .setValue(ObsidianBlock.FROM_PLAYER, livingEntity instanceof Player)
                                 .setValue(BlockStateProperties.HORIZONTAL_FACING, livingEntity.getDirection());
                     } else if (weapon instanceof ShadowObsidianSwordItem
                             || livingEntity.getOffhandItem().getItem() instanceof ShadowObsidianSwordItem) {
                         obsidian = shadowObsidianMiddlePillar(livingEntity);
-                    } else if (isShadowObsidianMob(livingEntity)) {
-                        obsidian = shadowObsidianBlock(livingEntity);
                     } else {
                         obsidian = obsidianBlock(livingEntity);
                     }
@@ -819,15 +807,13 @@ public class AnimsObsidianWeapon {
                     Item weapon = livingEntity.getMainHandItem().getItem();
                     BlockState obsidian;
                     if (weapon instanceof ShadowObsidianWeaponItem) {
-                        obsidian = AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
+                        obsidian = HerobrineVesselsModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
                                 .defaultBlockState()
                                 .setValue(ShadowObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                     } else if (weapon instanceof ShadowObsidianSwordItem) {
-                        obsidian = AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_MIDDLE_PILLAR.get()
+                        obsidian = HerobrineVesselsModBlocks.SHADOW_OBSIDIAN_MIDDLE_PILLAR.get()
                                 .defaultBlockState()
                                 .setValue(ObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
-                    } else if (isShadowObsidianMob(livingEntity)) {
-                        obsidian = shadowObsidianBlock(livingEntity);
                     } else {
                         obsidian = obsidianBlock(livingEntity);
                     }
@@ -860,15 +846,13 @@ public class AnimsObsidianWeapon {
                     Item weapon = livingEntity.getMainHandItem().getItem();
                     BlockState obsidian;
                     if (weapon instanceof ShadowObsidianWeaponItem) {
-                        obsidian = AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
+                        obsidian = HerobrineVesselsModBlocks.SHADOW_OBSIDIAN_BLOCK.get()
                                 .defaultBlockState()
                                 .setValue(ShadowObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
                     } else if (weapon instanceof ShadowObsidianSwordItem) {
-                        obsidian = AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_MIDDLE_PILLAR.get()
+                        obsidian = HerobrineVesselsModBlocks.SHADOW_OBSIDIAN_MIDDLE_PILLAR.get()
                                 .defaultBlockState()
                                 .setValue(ObsidianBlock.FROM_PLAYER, livingEntity instanceof Player);
-                    } else if (isShadowObsidianMob(livingEntity)) {
-                        obsidian = shadowObsidianBlock(livingEntity);
                     } else {
                         obsidian = obsidianBlock(livingEntity);
                     }

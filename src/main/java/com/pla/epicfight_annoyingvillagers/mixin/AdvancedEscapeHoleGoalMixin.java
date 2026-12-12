@@ -1,7 +1,7 @@
 package com.pla.epicfight_annoyingvillagers.mixin;
 
-import com.pla.annoyingvillagers.entity.goal.AdvancedEscapeHoleGoal;
-import com.pla.annoyingvillagers.rig.RigAnimationId;
+import com.pla.annoyinglib.entity.goal.AdvancedEscapeHoleGoal;
+import com.pla.annoyinglib.rig.RigAnimationId;
 import com.pla.epicfight_annoyingvillagers.advancedmobpatch.AdvancedMobPatch;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import com.pla.epicfight_annoyingvillagers.util.EscapeAnimationCompat;
@@ -20,7 +20,7 @@ public abstract class AdvancedEscapeHoleGoalMixin {
     @Inject(method = "prepareRandomExitRoll", at = @At("HEAD"), cancellable = true)
     private void prepareRandomExitRoll(CallbackInfoReturnable<RigAnimationId> cir) {
         AdvancedEscapeHoleGoal<?> self = (AdvancedEscapeHoleGoal<?>) (Object) this;
-        if (EpicFightCapabilities.getEntityPatch(self.mob, LivingEntityPatch.class) == null) return;
+        if (EpicFightCapabilities.getEntityPatch(self.mob, AdvancedMobPatch.class) == null) return;
         RigAnimationId roll = self.mob.getRandom().nextBoolean() ? RigAnimationId.ROLL_FORWARD : RigAnimationId.ROLL_BACKWARD;
         double dx = self.exitPosition.x - self.mob.getX();
         double dz = self.exitPosition.z - self.mob.getZ();
@@ -47,7 +47,7 @@ public abstract class AdvancedEscapeHoleGoalMixin {
     @Inject(method = "hasBlockingEscapeAnimation", at = @At("HEAD"), cancellable = true)
     private void hasBlockingEscapeAnimation(CallbackInfoReturnable<Boolean> cir) {
         AdvancedEscapeHoleGoal<?> self = (AdvancedEscapeHoleGoal<?>) (Object) this;
-        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self.mob, LivingEntityPatch.class);
+        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self.mob, AdvancedMobPatch.class);
         if (patch == null) return;
         cir.setReturnValue(patch.getEntityState().inaction()
                 && patch.getAnimator().getPlayerFor(null) != null
@@ -84,7 +84,7 @@ public abstract class AdvancedEscapeHoleGoalMixin {
     @Inject(method = "stopActiveEscapeProfileAttack", at = @At("HEAD"), cancellable = true)
     private void stopActiveEscapeProfileAttack(CallbackInfo ci) {
         AdvancedEscapeHoleGoal<?> self = (AdvancedEscapeHoleGoal<?>) (Object) this;
-        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self.mob, LivingEntityPatch.class);
+        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self.mob, AdvancedMobPatch.class);
         if (patch == null) return;
         if (patch.getAnimator().getPlayerFor(null) != null
                 && patch.getAnimator().getPlayerFor(null).getRealAnimation().get() instanceof AttackAnimation) {
@@ -96,21 +96,21 @@ public abstract class AdvancedEscapeHoleGoalMixin {
     @Inject(method = "isEscapeRigStunned", at = @At("HEAD"), cancellable = true)
     private void isEscapeRigStunned(CallbackInfoReturnable<Boolean> cir) {
         AdvancedEscapeHoleGoal<?> self = (AdvancedEscapeHoleGoal<?>) (Object) this;
-        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self.mob, LivingEntityPatch.class);
+        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self.mob, AdvancedMobPatch.class);
         if (patch != null) cir.setReturnValue(patch.isStunned());
     }
 
     @Inject(method = "chooseEscapeRollAnimation", at = @At("HEAD"), cancellable = true)
     private void chooseEscapeRollAnimation(CallbackInfoReturnable<RigAnimationId> cir) {
         AdvancedEscapeHoleGoal<?> self = (AdvancedEscapeHoleGoal<?>) (Object) this;
-        if (EpicFightCapabilities.getEntityPatch(self.mob, LivingEntityPatch.class) == null) return;
+        if (EpicFightCapabilities.getEntityPatch(self.mob, AdvancedMobPatch.class) == null) return;
         cir.setReturnValue(self.mob.getRandom().nextBoolean() ? RigAnimationId.ROLL_FORWARD : RigAnimationId.ROLL_BACKWARD);
     }
 
     @Inject(method = "isBackwardEscapeRoll", at = @At("HEAD"), cancellable = true)
     private void isBackwardEscapeRoll(RigAnimationId animation, CallbackInfoReturnable<Boolean> cir) {
         AdvancedEscapeHoleGoal<?> self = (AdvancedEscapeHoleGoal<?>) (Object) this;
-        if (EpicFightCapabilities.getEntityPatch(self.mob, LivingEntityPatch.class) == null) return;
+        if (EpicFightCapabilities.getEntityPatch(self.mob, AdvancedMobPatch.class) == null) return;
         cir.setReturnValue(EscapeAnimationCompat.roll(animation) == Animations.BIPED_ROLL_BACKWARD);
     }
 }

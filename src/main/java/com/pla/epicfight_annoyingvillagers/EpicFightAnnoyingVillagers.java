@@ -1,5 +1,6 @@
 package com.pla.epicfight_annoyingvillagers;
 
+import com.pla.herobrine_vessels.init.HerobrineVesselsModEntities;
 
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -104,31 +105,31 @@ public class EpicFightAnnoyingVillagers {
         Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.ALEX.get(), Armatures.BIPED);
         Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.JEV.get(), Armatures.BIPED);
         Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.CHRIS.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.LOW_HEROBRINE_CLONE.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.LOW_SHADOW_HEROBRINE_CLONE.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.AEGIS_HEROBRINE.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.SWORDSMAN_HEROBRINE.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.GLAIVE_HEROBRINE.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.SLEDGEHAMMER_HEROBRINE.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.REAPER_HEROBRINE.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.NULL_SWORD.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.NULL_SHOVEL.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.NULL_AXE.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.NULL_PICKAXE.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.NULL_HOE.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.NULL_SKELETON.get(), Armatures.SKELETON);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.NULL.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.HEROBRINE_CLONE.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.SHADOW_HEROBRINE_CLONE.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.ARMORED_HEROBRINE.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.HEROBRINE_7.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.SHADOW_HEROBRINE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.LOW_HEROBRINE_CLONE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.LOW_SHADOW_HEROBRINE_CLONE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.AEGIS_HEROBRINE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.SWORDSMAN_HEROBRINE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.GLAIVE_HEROBRINE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.SLEDGEHAMMER_HEROBRINE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.REAPER_HEROBRINE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.NULL_SWORD.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.NULL_SHOVEL.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.NULL_AXE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.NULL_PICKAXE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.NULL_HOE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.NULL_SKELETON.get(), Armatures.SKELETON);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.NULL.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.HEROBRINE_CLONE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.SHADOW_HEROBRINE_CLONE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.ARMORED_HEROBRINE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.HEROBRINE_7.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.SHADOW_HEROBRINE.get(), Armatures.BIPED);
         Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.BLUE_DEMON.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.TRANSPORTER_HEROBRINE_CLONE.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.INFECTED_CHRIS.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.INFECTED_PLAYER_NPC.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.INFECTED_THEMOSTMOISTBURRIT0.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.HEROBRINE_GREG.get(), Armatures.BIPED);
-        Armatures.registerEntityTypeArmature(AnnoyingVillagersModEntities.ELITE_HEROBRINE_KNOCKED.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.TRANSPORTER_HEROBRINE_CLONE.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.INFECTED_CHRIS.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.INFECTED_PLAYER_NPC.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.INFECTED_THEMOSTMOISTBURRIT0.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.HEROBRINE_GREG.get(), Armatures.BIPED);
+        Armatures.registerEntityTypeArmature(HerobrineVesselsModEntities.ELITE_HEROBRINE_KNOCKED.get(), Armatures.BIPED);
     }
 }

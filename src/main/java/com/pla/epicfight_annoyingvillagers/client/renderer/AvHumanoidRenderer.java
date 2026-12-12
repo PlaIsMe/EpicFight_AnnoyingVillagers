@@ -1,10 +1,10 @@
 package com.pla.epicfight_annoyingvillagers.client.renderer;
 
-import com.pla.annoyingvillagers.client.layer.RigArmorLayer;
-import com.pla.annoyingvillagers.client.layer.RigArrowLayer;
-import com.pla.annoyingvillagers.client.layer.RigItemInHandLayer;
-import com.pla.annoyingvillagers.client.layer.VillagerRigArrowLayer;
-import com.pla.annoyingvillagers.client.layer.VillagerRigItemInHandLayer;
+import com.pla.annoyinglib.client.layer.RigArmorLayer;
+import com.pla.annoyinglib.client.layer.RigArrowLayer;
+import com.pla.annoyinglib.client.layer.RigItemInHandLayer;
+import com.pla.annoyinglib.client.layer.VillagerRigArrowLayer;
+import com.pla.annoyinglib.client.layer.VillagerRigItemInHandLayer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;

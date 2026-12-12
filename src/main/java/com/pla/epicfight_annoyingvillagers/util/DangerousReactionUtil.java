@@ -2,7 +2,6 @@ package com.pla.epicfight_annoyingvillagers.util;
 
 import com.hm.efn.gameasset.EFNAnimations;
 import com.hm.efn.gameasset.animations.*;
-import com.pla.annoyingvillagers.clazz.HerobrineMob;
 import com.pla.annoyingvillagers.clazz.DangerousReaction;
 import com.pla.annoyingvillagers.entity.AngrySteveEntity;
 import com.pla.annoyingvillagers.entity.BlueDemonEntity;
@@ -184,15 +183,6 @@ public class DangerousReactionUtil {
             AssetAccessor<? extends StaticAnimation> dynamicAnimation = Objects.requireNonNull(mobPatch.getAnimator().getPlayerFor(null)).getRealAnimation();
             if (isAnimationDangerous(targetDynamicAnimation)
                     && !EpicfightUtil.isLongHitAnimation(dynamicAnimation, mobPatch)) {
-                if (mobPatch.getOriginal() instanceof HerobrineMob herobrineMob
-                        && herobrineMob.getStunEscapeCooldown() == 0) {
-                    herobrineMob.setStunEscapeCooldown(60);
-                    if (new Random().nextBoolean()) {
-                        mobPatch.playAnimationSynchronized(WOMAnimations.ENDERSTEP_LEFT, 0.0F);
-                    } else {
-                        mobPatch.playAnimationSynchronized(WOMAnimations.ENDERSTEP_RIGHT, 0.0F);
-                    }
-                }
 
                 if (mobPatch.getOriginal() instanceof AngrySteveEntity angrySteveEntity
                         && angrySteveEntity.getStunEscapeCooldown() == 0) {

@@ -1,8 +1,9 @@
 package com.pla.epicfight_annoyingvillagers.mixin.annoyingvillagers;
 
-import com.pla.annoyingvillagers.util.BurstProtectionUtil;
+import com.pla.annoyinglib.util.BurstProtectionUtil;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,11 +18,9 @@ import yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch;
 public abstract class BurstProtectionUtilMixin {
     @Inject(method = "shouldIgnoreBurstProtection", at = @At("HEAD"), cancellable = true)
     private static void shouldIgnoreBurstProtection(LivingEntity self, DamageSource source, CallbackInfoReturnable<Boolean> cir) {
+        if (EntityType.getKey(self.getType()).getNamespace().equals("herobrine_vessels")) return;
         LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self, LivingEntityPatch.class);
-        if (patch == null) {
-            cir.setReturnValue(false);
-            return;
-        }
+        if (patch == null) return;
 
         var player = patch.getAnimator().getPlayerFor(null);
         if (player == null) {

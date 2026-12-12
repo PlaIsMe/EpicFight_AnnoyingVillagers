@@ -1,6 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.mixin.client;
 
-import com.pla.annoyingvillagers.item.FishingRodGrappleUtil;
+import com.pla.annoyinglib.item.FishingRodGrappleUtil;
 import com.pla.annoyingvillagers.item.HookGunItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;

@@ -1,6 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.capabilities;
 
-import com.pla.annoyingvillagers.clazz.ThrowableSpearItem;
+import com.pla.annoyinglib.clazz.ThrowableSpearItem;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.UseAnim;

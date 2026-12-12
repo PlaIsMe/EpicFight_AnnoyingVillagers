@@ -1,7 +1,7 @@
 package com.pla.epicfight_annoyingvillagers.mixin;
 
-import com.pla.annoyingvillagers.entity.SnakeBladeEntity;
-import com.pla.annoyingvillagers.item.DemoniacVoltageReaverItem;
+import com.pla.herobrine_vessels.entity.SnakeBladeEntity;
+import com.pla.herobrine_vessels.item.DemoniacVoltageReaverItem;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVAnimations;
 import com.pla.epicfight_annoyingvillagers.gameasset.AnimsDemoniacVoltageReaver;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;

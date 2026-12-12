@@ -1,6 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.mixin;
 
-import com.pla.annoyingvillagers.item.EnderAegisItem;
+import com.pla.herobrine_vessels.item.EnderAegisItem;
 import com.pla.epicfight_annoyingvillagers.skill.EnderAegisSkill;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;

@@ -1,9 +1,9 @@
 package com.pla.epicfight_annoyingvillagers.gameasset;
 
-import com.pla.annoyingvillagers.clazz.TridentMode;
+import com.pla.annoyinglib.clazz.TridentMode;
 import com.pla.annoyingvillagers.entity.BlueDemonThrownTridentEntity;
 import com.pla.annoyingvillagers.util.BlueDemonUtil;
-import com.pla.annoyingvillagers.util.ScreenShakeUtil;
+import com.pla.annoyinglib.util.ScreenShakeUtil;
 import com.pla.epicfight_annoyingvillagers.EpicFightAnnoyingVillagers;
 import com.pla.annoyingvillagers.entity.BlueDemonEntity;
 import com.pla.annoyingvillagers.entity.BlueDemonThunderBeamEntity;

@@ -1,5 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.gameasset;
 
+import com.pla.annoyinglib.init.AnnoyingLibModSounds;
 import com.hm.efn.gameasset.EFNAnimations;
 import com.hm.efn.gameasset.animations.EFNGreatSwordAnimations;
 import com.hm.efn.registries.EFNMobEffectRegistry;
@@ -13,7 +14,7 @@ import com.pla.annoyingvillagers.item.LegendarySwordItem;
 import com.pla.annoyingvillagers.entity.AngrySteveEntity;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import com.pla.epicfight_annoyingvillagers.skill.LegendarySwordSkill;
-import com.pla.annoyingvillagers.task.DelayedTask;
+import com.pla.annoyinglib.task.DelayedTask;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
@@ -338,7 +339,7 @@ public class AnimsLegendarySword {
                                     LivingEntity entity = livingEntityPatch.getOriginal();
                                     if (!(entity.level() instanceof ServerLevel serverLevel)) return;
 
-                                    serverLevel.playSound(null, entity.getX(), entity.getY(), entity.getZ(), AnnoyingVillagersModSounds.HEAVY_ATTACK_START.get(), SoundSource.NEUTRAL, 1.0F, 1.0F);
+                                    serverLevel.playSound(null, entity.getX(), entity.getY(), entity.getZ(), AnnoyingLibModSounds.HEAVY_ATTACK_START.get(), SoundSource.NEUTRAL, 1.0F, 1.0F);
                                     serverLevel.playSound(null, entity.getX(), entity.getY(), entity.getZ(), AnnoyingVillagersModSounds.HEAVY_ATTACK_LEGENDARY_SWORD.get(), SoundSource.NEUTRAL, 1.0F, 1.0F);
                                     serverLevel.playSound(null, entity.getX(), entity.getY(), entity.getZ(), AnnoyingVillagersModSounds.HEAVY_ATTACK_LEGENDARY_SWORD_2.get(), SoundSource.NEUTRAL, 1.0F, 1.0F);
 

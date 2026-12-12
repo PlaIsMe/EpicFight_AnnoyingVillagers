@@ -1,12 +1,11 @@
 package com.pla.epicfight_annoyingvillagers.gameasset;
 
-import com.pla.annoyingvillagers.entity.SledgehammerHerobrineEntity;
+import com.pla.herobrine_vessels.init.HerobrineVesselsModSounds;
 import com.hm.efn.gameasset.EFNAnimations;
 import com.merlin204.avalon.epicfight.animations.AvalonAttackAnimation;
 import com.merlin204.avalon.util.AvalonAnimationUtils;
 import com.pla.epicfight_annoyingvillagers.EpicFightAnnoyingVillagers;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
-import com.pla.annoyingvillagers.item.ObsidianSledgehammerItem;
+import com.pla.herobrine_vessels.item.ObsidianSledgehammerItem;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -202,7 +201,6 @@ public class AnimsObsidianSledgehammer {
                         .newTimePair(0.0F, 1.85F).addStateRemoveOld(EntityState.CAN_BASIC_ATTACK, false)
                         .addEvents(
                                 AnimationEvent.InTimeEvent.create(0.6F, (patch, self, params) -> {
-                                    if (patch.getOriginal() instanceof SledgehammerHerobrineEntity sledgehammer) sledgehammer.consumeSecondFormAction();
                                 }, AnimationEvent.Side.SERVER),
                                 EpicfightUtil.cameraZoomInEvent(0.05F, -0.35F, 30),
                                 EpicfightUtil.cameraZoomOutBlurEvent(0.5F, 10.0F, 20),
@@ -215,11 +213,10 @@ public class AnimsObsidianSledgehammer {
                 .newTimePair(0.0F, 4.5F).addStateRemoveOld(EntityState.CAN_BASIC_ATTACK, false)
                 .addEvents(
                         AnimationEvent.InTimeEvent.create(1.5F, (patch, self, params) -> {
-                            if (patch.getOriginal() instanceof SledgehammerHerobrineEntity sledgehammer) sledgehammer.consumeSecondFormAction();
                         }, AnimationEvent.Side.SERVER),
                         EpicfightUtil.cameraZoomInEvent(0.05F, -0.35F, 30),
                         EpicfightUtil.cameraZoomOutBlurEvent(1.5F, 10.0F, 20),
-                        AnimationEvent.InTimeEvent.create(1.5F, Animations.ReusableSources.PLAY_SOUND, AnimationEvent.Side.SERVER).params(AnnoyingVillagersModSounds.SLEDGE_HAMMER.get()),
+                        AnimationEvent.InTimeEvent.create(1.5F, Animations.ReusableSources.PLAY_SOUND, AnimationEvent.Side.SERVER).params(HerobrineVesselsModSounds.SLEDGE_HAMMER.get()),
                         AnimationEvent.InTimeEvent.create(1.7F, (livingEntityPatch, self, params) -> ObsidianSledgehammerItem.spawnWave(livingEntityPatch.getOriginal(), livingEntityPatch.getYRot(), 0.0F, 4.0F, 18), AnimationEvent.Side.SERVER),
                         AnimationEvent.InTimeEvent.create(1.8F, (livingEntityPatch, self, params) -> ObsidianSledgehammerItem.spawnWave(livingEntityPatch.getOriginal(), livingEntityPatch.getYRot(), 4.0F, 8.0F, 24), AnimationEvent.Side.SERVER),
                         AnimationEvent.InTimeEvent.create(1.9F, (livingEntityPatch, self, params) -> ObsidianSledgehammerItem.spawnWave(livingEntityPatch.getOriginal(), livingEntityPatch.getYRot(), 8.0F, 12.0F, 30), AnimationEvent.Side.SERVER),

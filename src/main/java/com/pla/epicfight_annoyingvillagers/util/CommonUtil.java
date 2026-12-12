@@ -1,31 +1,25 @@
 package com.pla.epicfight_annoyingvillagers.util;
 
-import com.pla.annoyingvillagers.clazz.AVNpc;
-import com.pla.annoyingvillagers.clazz.HerobrineMob;
-import com.pla.annoyingvillagers.clazz.HookDisarmLaunch;
+import com.pla.annoyinglib.entity.ItemProjectile;
+import com.pla.annoyinglib.clazz.AVNpc;
+import com.pla.annoyinglib.clazz.HookDisarmLaunch;
 import com.pla.annoyingvillagers.compat.SmartNpc;
-import com.pla.annoyingvillagers.config.AnnoyingVillagersConfig;
 import com.pla.annoyingvillagers.entity.*;
 import com.pla.annoyingvillagers.item.FlankerHookedSwordItem;
-import com.pla.annoyingvillagers.item.HookedDiamondSwordItem;
-import com.pla.annoyingvillagers.item.HookedGoldenSwordItem;
-import com.pla.annoyingvillagers.item.HookedIronSwordItem;
+import com.pla.annoyinglib.item.HookedDiamondSwordItem;
+import com.pla.annoyinglib.item.HookedGoldenSwordItem;
+import com.pla.annoyinglib.item.HookedIronSwordItem;
 import com.pla.epicfight_annoyingvillagers.gameasset.AnimsAVSword;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.*;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fml.ModList;
-import net.minecraftforge.registries.ForgeRegistries;
 import yesman.epicfight.api.animation.types.StaticAnimation;
 import yesman.epicfight.api.asset.AssetAccessor;
 import yesman.epicfight.api.utils.math.Vec3f;
@@ -38,24 +32,6 @@ import java.util.List;
 import java.util.Random;
 
 public class CommonUtil {
-    public static boolean isAvDamageableEfnWeaponsMob(Entity livingEntity) {
-        return livingEntity instanceof BlueDemonEntity
-                || livingEntity instanceof AngrySteveEntity
-                || livingEntity instanceof HerobrineMob
-                || livingEntity instanceof HerobrineGregEntity
-                || livingEntity instanceof LowHerobrineCloneEntity
-                || livingEntity instanceof LowShadowHerobrineCloneEntity;
-    }
-
-    public static boolean isAvRunawayJudgementCutEndMob(Entity livingEntity) {
-        return livingEntity instanceof BlueDemonEntity
-                || livingEntity instanceof AVNpc
-                || livingEntity instanceof HerobrineMob
-                || livingEntity instanceof HerobrineGregEntity
-                || livingEntity instanceof LowHerobrineCloneEntity
-                || livingEntity instanceof LowShadowHerobrineCloneEntity;
-    }
-
     public static void forceRotate(LivingEntity entity, LivingEntity lookAtEntity) {
         if (entity == null || lookAtEntity == null) {
             return;
@@ -219,112 +195,16 @@ public class CommonUtil {
         entity.hurtMarked = true;
     }
 
-    private static boolean matchesItemEntry(ItemStack stack, String entry) {
-        if (stack.isEmpty() || entry == null || entry.isBlank()) {
-            return false;
-        }
-
-        ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(stack.getItem());
-
-        if (itemId == null) {
-            return false;
-        }
-
-        if (entry.startsWith("#")) {
-            ResourceLocation tagId = ResourceLocation.tryParse(entry.substring(1));
-
-            if (tagId == null) {
-                return false;
-            }
-
-            return stack.is(TagKey.create(Registries.ITEM, tagId));
-        }
-
-        if (entry.endsWith(":*")) {
-            String namespace = entry.substring(0, entry.length() - 2);
-            return itemId.getNamespace().equals(namespace);
-        }
-        if (!entry.contains(":")) {
-            return itemId.getNamespace().equals(entry);
-        }
-        return itemId.toString().equals(entry);
-    }
-
-    private static boolean matchesEntityEntry(LivingEntity entity, String entry) {
-        if (entry == null || entry.isBlank()) {
-            return false;
-        }
-
-        EntityType<?> type = entity.getType();
-        ResourceLocation typeId = ForgeRegistries.ENTITY_TYPES.getKey(type);
-
-        if (typeId == null) {
-            return false;
-        }
-
-        if (entry.startsWith("#")) {
-            ResourceLocation tagId = ResourceLocation.tryParse(entry.substring(1));
-
-            if (tagId == null) {
-                return false;
-            }
-
-            return type.is(TagKey.create(Registries.ENTITY_TYPE, tagId));
-        }
-
-        if (entry.endsWith(":*")) {
-            String namespace = entry.substring(0, entry.length() - 2);
-            return typeId.getNamespace().equals(namespace);
-        }
-
-        if (!entry.contains(":")) {
-            return typeId.getNamespace().equals(entry);
-        }
-
-        return typeId.toString().equals(entry);
-    }
-
     public static boolean isPullableWeapon(ItemStack stack) {
-        if (stack.isEmpty()) {
-            return false;
-        }
-
-        Item item = stack.getItem();
-
-        return item instanceof SwordItem
-                || item instanceof DiggerItem
-                || item instanceof TridentItem;
+        return com.pla.annoyinglib.util.CommonUtil.isPullableWeapon(stack);
     }
 
     public static boolean isBlacklistedWeapon(ItemStack stack) {
-        if (stack.isEmpty()) {
-            return false;
-        }
-
-        for (String entry : AnnoyingVillagersConfig.WEAPON_DISARMS_BLACKLIST.get()) {
-            if (matchesItemEntry(stack, entry)) {
-                return true;
-            }
-        }
-
-        return false;
+        return com.pla.annoyinglib.util.CommonUtil.isBlacklistedWeapon(stack);
     }
 
     public static boolean entityCanBeDisarmed(LivingEntity entity) {
-        List<? extends String> entries =
-                AnnoyingVillagersConfig.WEAPON_DISARMS_AFFECTED_ENTITY_TYPES.get();
-
-        if (entries.isEmpty()) {
-            return false;
-        }
-
-        for (String entry : entries) {
-            if (matchesEntityEntry(entity, entry)) {
-                return true;
-            }
-        }
-
-        return false;
+        return com.pla.annoyinglib.util.CommonUtil.entityCanBeDisarmed(entity);
     }
 
     public static boolean isHookSword(ItemStack stack) {

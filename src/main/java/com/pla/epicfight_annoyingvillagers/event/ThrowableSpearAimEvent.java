@@ -1,7 +1,7 @@
 package com.pla.epicfight_annoyingvillagers.event;
 
 import com.pla.epicfight_annoyingvillagers.EpicFightAnnoyingVillagers;
-import com.pla.annoyingvillagers.clazz.ThrowableSpearItem;
+import com.pla.annoyinglib.clazz.ThrowableSpearItem;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;

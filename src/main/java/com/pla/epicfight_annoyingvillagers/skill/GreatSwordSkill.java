@@ -1,10 +1,10 @@
 package com.pla.epicfight_annoyingvillagers.skill;
 
+import com.pla.annoyinglib.init.AnnoyingLibModParticleTypes;
+import com.pla.annoyinglib.init.AnnoyingLibModSounds;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVAnimations;
 import com.pla.epicfight_annoyingvillagers.gameasset.AnimsAVSword;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModParticleTypes;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
-import com.pla.annoyingvillagers.task.DelayedTask;
+import com.pla.annoyinglib.task.DelayedTask;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -53,12 +53,12 @@ public class GreatSwordSkill extends WeaponInnateSkill {
             new DelayedTask(4) {
                 @Override public void run() {
                     serverLevel.sendParticles(
-                            AnnoyingVillagersModParticleTypes.SPARK.get(),
+                            AnnoyingLibModParticleTypes.SPARK.get(),
                             livingEntity.getX(), livingEntity.getY() + 1.5, livingEntity.getZ() + 1,
                             35, 0.0, 0.0, 0.0, 0.6
                     );
                     serverLevel.playSound(null, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(),
-                            AnnoyingVillagersModSounds.HARD_GREATSWORD_SKILL.get(),
+                            AnnoyingLibModSounds.HARD_GREATSWORD_SKILL.get(),
                             SoundSource.NEUTRAL, 1.0F, 1.0F);
                 }
             };

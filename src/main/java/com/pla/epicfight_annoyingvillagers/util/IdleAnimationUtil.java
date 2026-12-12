@@ -1,6 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.util;
 
-import com.pla.annoyingvillagers.clazz.IdleAnimation;
+import com.pla.annoyinglib.clazz.IdleAnimation;
 import com.pla.epicfight_annoyingvillagers.gameasset.AnimsEmote;
 import yesman.epicfight.api.animation.types.StaticAnimation;
 import yesman.epicfight.api.asset.AssetAccessor;

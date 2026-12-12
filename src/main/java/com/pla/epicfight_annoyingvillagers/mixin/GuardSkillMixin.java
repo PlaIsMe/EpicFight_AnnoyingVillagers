@@ -1,7 +1,7 @@
 package com.pla.epicfight_annoyingvillagers.mixin;
 
-import com.pla.annoyingvillagers.item.EnderAegisItem;
-import com.pla.annoyingvillagers.item.FishingRodGrappleUtil;
+import com.pla.herobrine_vessels.item.EnderAegisItem;
+import com.pla.annoyinglib.item.FishingRodGrappleUtil;
 import com.pla.annoyingvillagers.item.HookGunItem;
 import com.pla.epicfight_annoyingvillagers.skill.EnderAegisSkill;
 import net.minecraft.server.level.ServerPlayer;

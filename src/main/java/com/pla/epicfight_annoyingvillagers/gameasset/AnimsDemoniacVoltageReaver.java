@@ -1,8 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.gameasset;
 
-import com.pla.annoyingvillagers.entity.SwordsmanHerobrineEntity;
-import com.pla.annoyingvillagers.item.DemoniacVoltageReaverItem;
-import com.pla.annoyingvillagers.util.HerobrineUtil;
+import com.pla.herobrine_vessels.item.DemoniacVoltageReaverItem;
 import com.pla.epicfight_annoyingvillagers.EpicFightAnnoyingVillagers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -215,7 +213,6 @@ public class AnimsDemoniacVoltageReaver {
                                 AnimationEvent.InTimeEvent.create(0.0F, (livingEntityPatch, self, p) -> {
                                     ItemStack stack = livingEntityPatch.getOriginal().getMainHandItem();
                                     DemoniacVoltageReaverItem.tryStartSnakeAnimation(stack, livingEntityPatch.getOriginal(), false);
-                                    if (livingEntityPatch.getOriginal() instanceof SwordsmanHerobrineEntity swordsman) swordsman.consumeSecondFormAction();
                                 }, AnimationEvent.Side.SERVER)
                         ));
         
@@ -224,15 +221,8 @@ public class AnimsDemoniacVoltageReaver {
                         .addState(EntityState.CAN_BASIC_ATTACK, false)
                         .addEvents(
                                 AnimationEvent.InTimeEvent.create(0.0F, (livingEntityPatch, self, p) -> {
-                                    if (livingEntityPatch.getOriginal() instanceof SwordsmanHerobrineEntity swordsmanHerobrineEntity
-                                            && ((swordsmanHerobrineEntity.getGregUUID() != null
-                                            && HerobrineUtil.hasNearbyPortalGroup(swordsmanHerobrineEntity, swordsmanHerobrineEntity.getGregUUID(), 6, 48.0D))
-                                            || HerobrineUtil.hasNearbyPortalGroup(swordsmanHerobrineEntity, null, 6, 48.0D))) {
-                                        return;
-                                    }
                                     ItemStack stack = livingEntityPatch.getOriginal().getMainHandItem();
                                     DemoniacVoltageReaverItem.tryStartSnakeAnimation(stack, livingEntityPatch.getOriginal(), true);
-                                    if (livingEntityPatch.getOriginal() instanceof SwordsmanHerobrineEntity swordsman) swordsman.consumeSecondFormAction();
                                 }, AnimationEvent.Side.SERVER)
                         ));
     }

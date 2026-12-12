@@ -2,8 +2,8 @@ package com.pla.epicfight_annoyingvillagers.util;
 
 import com.google.common.collect.Multimap;
 import com.mojang.datafixers.util.Pair;
-import com.pla.annoyingvillagers.clazz.NullWeapon;
-import com.pla.annoyingvillagers.entity.ArmoredHerobrineEntity;
+import com.pla.herobrine_vessels.clazz.NullWeapon;
+import com.pla.herobrine_vessels.entity.ArmoredHerobrineEntity;
 import com.pla.annoyingvillagers.entity.BlueDemonEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

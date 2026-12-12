@@ -1,5 +1,7 @@
 package com.pla.epicfight_annoyingvillagers.event;
 
+import com.pla.herobrine_vessels.init.HerobrineVesselsModItems;
+import com.pla.annoyinglib.init.AnnoyingLibModItems;
 import com.pla.epicfight_annoyingvillagers.EpicFightAnnoyingVillagers;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVExecutionType;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
@@ -20,28 +22,28 @@ public class ExecuteEvent {
     private static final List<ResourceLocation> listAvSwords = new ArrayList<>(Arrays.asList(
             AnnoyingVillagersModItems.BLACK_FIRE_SWORD.getId(),
             AnnoyingVillagersModItems.BLUE_FLAME_SWORD.getId(),
-            AnnoyingVillagersModItems.IRON_CLEAVER.getId(),
+            AnnoyingLibModItems.IRON_CLEAVER.getId(),
             AnnoyingVillagersModItems.CENTRANOS_SWORD.getId(),
             AnnoyingVillagersModItems.CLOW_SWORD.getId(),
-            AnnoyingVillagersModItems.DIAMOND_ATTRACTOR_SWORD.getId(),
-            AnnoyingVillagersModItems.DIAMOND_BLASTER_SWORD.getId(),
+            AnnoyingLibModItems.DIAMOND_ATTRACTOR_SWORD.getId(),
+            AnnoyingLibModItems.DIAMOND_BLASTER_SWORD.getId(),
             AnnoyingVillagersModItems.HACKER_SWORD.getId(),
-            AnnoyingVillagersModItems.DIAMOND_WARBLADE.getId(),
-            AnnoyingVillagersModItems.DIAMOND_LAEVATEINN.getId(),
-            AnnoyingVillagersModItems.DIAMOND_FALCHION.getId(),
-            AnnoyingVillagersModItems.DIAMOND_GREAT_FALCHION.getId(),
+            AnnoyingLibModItems.DIAMOND_WARBLADE.getId(),
+            AnnoyingLibModItems.DIAMOND_LAEVATEINN.getId(),
+            AnnoyingLibModItems.DIAMOND_FALCHION.getId(),
+            AnnoyingLibModItems.DIAMOND_GREAT_FALCHION.getId(),
             AnnoyingVillagersModItems.NETHERITE_FALCHION.getId(),
-            AnnoyingVillagersModItems.DIAMOND_SABRE.getId(),
+            AnnoyingLibModItems.DIAMOND_SABRE.getId(),
             AnnoyingVillagersModItems.NETHERITE_SABRE.getId(),
-            AnnoyingVillagersModItems.HOOKED_IRON_SWORD.getId(),
-            AnnoyingVillagersModItems.HOOKED_GOLDEN_SWORD.getId(),
-            AnnoyingVillagersModItems.HOOKED_DIAMOND_SWORD.getId(),
+            AnnoyingLibModItems.HOOKED_IRON_SWORD.getId(),
+            AnnoyingLibModItems.HOOKED_GOLDEN_SWORD.getId(),
+            AnnoyingLibModItems.HOOKED_DIAMOND_SWORD.getId(),
             AnnoyingVillagersModItems.DNAX_HOOKED_SWORD.getId(),
             AnnoyingVillagersModItems.FLANKER_HOOKED_SWORD.getId(),
-            AnnoyingVillagersModItems.JADE_SWORD.getId(),
-            AnnoyingVillagersModItems.RED_DIAMOND_SWORD.getId(),
+            AnnoyingLibModItems.JADE_SWORD.getId(),
+            AnnoyingLibModItems.RED_DIAMOND_SWORD.getId(),
             AnnoyingVillagersModItems.PALADIN_SWORD.getId(),
-            AnnoyingVillagersModItems.DIAMOND_KNIGHT_SWORD.getId(),
+            AnnoyingLibModItems.DIAMOND_KNIGHT_SWORD.getId(),
             AnnoyingVillagersModItems.RUBY_SWORD.getId(),
             AnnoyingVillagersModItems.RUBY_KNIGHT_SWORD.getId(),
             AnnoyingVillagersModItems.THUNDER_DIAMOND_BLADE.getId(),
@@ -51,16 +53,16 @@ public class ExecuteEvent {
 
     @SubscribeEvent
     public static void registerExecution(RegisterCustomExecutionEvent event){
-        event.registerExecutionByItem(AnnoyingVillagersModItems.OBSIDIAN_WEAPON.getId(), AVExecutionType.STRANGLE);
-        event.registerExecutionByItem(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_WEAPON.getId(), AVExecutionType.STRANGLE);
-        event.registerExecutionByItem(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_PILLAR.getId(), AVExecutionType.STRANGLE);
-        event.registerExecutionByItem(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_SWORD.getId(), AVExecutionType.STRANGLE);
-        event.registerExecutionByItem(AnnoyingVillagersModItems.BEDROCK_WEAPON.getId(), AVExecutionType.STRANGLE);
-        event.registerExecutionByItem(AnnoyingVillagersModItems.NULL_WEAPON.getId(), AVExecutionType.STRANGLE);
-        event.registerExecutionByItem(AnnoyingVillagersModItems.GOLDEN_MOON_BLADE.getId(), AVExecutionType.WRESTLING);
-        event.registerExecutionByItem(AnnoyingVillagersModItems.DIAMOND_MOON_BLADE.getId(), AVExecutionType.WRESTLING);
-        event.registerExecutionByItem(AnnoyingVillagersModItems.DIAMOND_ARMBLADE.getId(), AVExecutionType.WRESTLING_BACK);
-        event.registerExecutionByItem(AnnoyingVillagersModItems.DIAMOND_CLAW.getId(), AVExecutionType.WRESTLING_BACK);
+        event.registerExecutionByItem(HerobrineVesselsModItems.OBSIDIAN_WEAPON.getId(), AVExecutionType.STRANGLE);
+        event.registerExecutionByItem(HerobrineVesselsModItems.SHADOW_OBSIDIAN_WEAPON.getId(), AVExecutionType.STRANGLE);
+        event.registerExecutionByItem(HerobrineVesselsModItems.SHADOW_OBSIDIAN_PILLAR.getId(), AVExecutionType.STRANGLE);
+        event.registerExecutionByItem(HerobrineVesselsModItems.SHADOW_OBSIDIAN_SWORD.getId(), AVExecutionType.STRANGLE);
+        event.registerExecutionByItem(HerobrineVesselsModItems.BEDROCK_WEAPON.getId(), AVExecutionType.STRANGLE);
+        event.registerExecutionByItem(HerobrineVesselsModItems.NULL_WEAPON.getId(), AVExecutionType.STRANGLE);
+        event.registerExecutionByItem(AnnoyingLibModItems.GOLDEN_MOON_BLADE.getId(), AVExecutionType.WRESTLING);
+        event.registerExecutionByItem(AnnoyingLibModItems.DIAMOND_MOON_BLADE.getId(), AVExecutionType.WRESTLING);
+        event.registerExecutionByItem(AnnoyingLibModItems.DIAMOND_ARMBLADE.getId(), AVExecutionType.WRESTLING_BACK);
+        event.registerExecutionByItem(AnnoyingLibModItems.DIAMOND_CLAW.getId(), AVExecutionType.WRESTLING_BACK);
         listAvSwords.forEach(avSword -> {
             event.registerExecutionByItem(avSword, CapabilityItem.Styles.ONE_HAND, (item, livingEntityPatch) -> {
                 WeaponCategory weaponCategory = livingEntityPatch.getHoldingItemCapability(InteractionHand.OFF_HAND).getWeaponCategory();

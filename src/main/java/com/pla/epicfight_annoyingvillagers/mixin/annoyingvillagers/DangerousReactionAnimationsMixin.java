@@ -1,13 +1,12 @@
 package com.pla.epicfight_annoyingvillagers.mixin.annoyingvillagers;
 
-import com.pla.annoyingvillagers.entity.NullEntity;
-import com.pla.annoyingvillagers.rig.RigAnimationController;
-import com.pla.annoyingvillagers.rig.RigAnimationId;
-import com.pla.annoyingvillagers.util.DangerousReactionAnimations;
+import com.pla.annoyinglib.rig.RigAnimationController;
+import com.pla.annoyinglib.rig.RigAnimationId;
+import com.pla.annoyinglib.util.DangerousReactionAnimations;
 import com.pla.epicfight_annoyingvillagers.advancedmobpatch.AdvancedMobPatch;
+import com.pla.epicfight_annoyingvillagers.gameasset.AVAnimations;
 import com.pla.epicfight_annoyingvillagers.util.DangerousReactionUtil;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
-import com.pla.epicfight_annoyingvillagers.util.GoalAnimationCompat;
 import com.pla.epicfight_annoyingvillagers.util.ReactionAnimationTracker;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -17,7 +16,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import reascer.wom.gameasset.WOMAnimations;
 import yesman.epicfight.api.animation.types.StaticAnimation;
 import yesman.epicfight.api.asset.AssetAccessor;
 import yesman.epicfight.gameasset.Animations;
@@ -57,27 +55,29 @@ public abstract class DangerousReactionAnimationsMixin {
 
     @Inject(method = "isStunned", at = @At("RETURN"), cancellable = true)
     private static void isStunned(Mob mob, CallbackInfoReturnable<Boolean> cir) {
-        cir.setReturnValue(cir.getReturnValue() || EpicfightUtil.isStunned(mob));
+        if (EpicFightCapabilities.getEntityPatch(mob, AdvancedMobPatch.class) != null) {
+            cir.setReturnValue(cir.getReturnValue() || EpicfightUtil.isStunned(mob));
+        }
     }
 
     @Inject(method = "isBusy", at = @At("RETURN"), cancellable = true)
     private static void isBusy(Mob mob, CallbackInfoReturnable<Boolean> cir) {
-        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(mob, LivingEntityPatch.class);
+        AdvancedMobPatch<?> patch = EpicFightCapabilities.getEntityPatch(mob, AdvancedMobPatch.class);
         if (patch != null) cir.setReturnValue(cir.getReturnValue() || patch.getEntityState().inaction()
                 || !patch.getEntityState().canBasicAttack()
-                || patch instanceof AdvancedMobPatch<?> advanced && advanced.isCombatActionLocked());
+                || patch.isCombatActionLocked());
     }
 
     @Inject(method = "isPlaying", at = @At("RETURN"), cancellable = true)
     private static void isPlaying(Mob mob, RigAnimationId id, CallbackInfoReturnable<Boolean> cir) {
-        AssetAccessor<? extends StaticAnimation> animation = reactionAnimation(mob, id);
-        if (animation != null && !cir.getReturnValue()) cir.setReturnValue(EpicfightUtil.isPlaying(mob, animation));
+        AssetAccessor<? extends StaticAnimation> animation = reactionAnimation(id);
+        if (animation != null && !cir.getReturnValue() && EpicFightCapabilities.getEntityPatch(mob, AdvancedMobPatch.class) != null) cir.setReturnValue(EpicfightUtil.isPlaying(mob, animation));
     }
 
     @Inject(method = "play", at = @At("HEAD"), cancellable = true)
     private static void play(Mob mob, RigAnimationId id, CallbackInfo ci) {
-        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(mob, LivingEntityPatch.class);
-        AssetAccessor<? extends StaticAnimation> animation = reactionAnimation(mob, id);
+        AdvancedMobPatch<?> patch = EpicFightCapabilities.getEntityPatch(mob, AdvancedMobPatch.class);
+        AssetAccessor<? extends StaticAnimation> animation = reactionAnimation(id);
         if (patch == null || animation == null) return;
         if (!mob.level().isClientSide() && mob.isAlive() && !EpicfightUtil.isStunned(mob)) {
             patch.playAnimationSynchronized(animation, 0.0F);
@@ -86,12 +86,12 @@ public abstract class DangerousReactionAnimationsMixin {
     }
 
     @Unique
-    private static AssetAccessor<? extends StaticAnimation> reactionAnimation(Mob mob, RigAnimationId id) {
+    private static AssetAccessor<? extends StaticAnimation> reactionAnimation(RigAnimationId id) {
         return switch (id) {
-            case ROLL_BACKWARD -> mob instanceof NullEntity ? WOMAnimations.SHADOWSTEP_BACKWARD : Animations.BIPED_ROLL_BACKWARD;
-            case STEP_BACKWARD -> mob instanceof NullEntity ? WOMAnimations.SHADOWSTEP_BACKWARD : Animations.BIPED_STEP_BACKWARD;
+            case ROLL_BACKWARD -> Animations.BIPED_ROLL_BACKWARD;
+            case STEP_BACKWARD -> Animations.BIPED_STEP_BACKWARD;
             case JUMP -> Animations.BIPED_JUMP;
-            case POINT_LEFT_HAND_TOWARD -> GoalAnimationCompat.animation(id);
+            case POINT_LEFT_HAND_TOWARD -> AVAnimations.POINT_LEFT_HAND_TOWARD;
             default -> null;
         };
     }

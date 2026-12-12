@@ -1,17 +1,16 @@
 package com.pla.epicfight_annoyingvillagers.mixin.efclash_blade;
 
-import com.pla.annoyingvillagers.clazz.HookDisarmLaunch;
+import com.pla.annoyinglib.clazz.HookDisarmLaunch;
 import com.pla.annoyingvillagers.entity.*;
 import com.pla.epicfight_annoyingvillagers.animations.KickAttackAnimation;
 import com.pla.epicfight_annoyingvillagers.config.EpicFightAnnoyingVillagersConfig;
 import com.pla.epicfight_annoyingvillagers.gameasset.*;
 import com.pla.annoyingvillagers.item.FlankerHookedSwordItem;
-import com.pla.annoyingvillagers.item.HookedDiamondSwordItem;
-import com.pla.annoyingvillagers.item.HookedGoldenSwordItem;
-import com.pla.annoyingvillagers.item.HookedIronSwordItem;
+import com.pla.annoyinglib.item.HookedDiamondSwordItem;
+import com.pla.annoyinglib.item.HookedGoldenSwordItem;
+import com.pla.annoyinglib.item.HookedIronSwordItem;
 import com.pla.epicfight_annoyingvillagers.util.CommonUtil;
 import com.pla.epicfight_annoyingvillagers.util.DangerousReactionUtil;
-import com.pla.epicfight_annoyingvillagers.util.EpicFightNightFallUtil;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import com.pla.efclash_blade.event.MobClashBladeEvent;
 import net.minecraft.server.level.ServerLevel;
@@ -21,14 +20,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.*;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.fml.ModList;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import reascer.wom.gameasset.animations.weapons.AnimsAgony;
-import reascer.wom.gameasset.animations.weapons.AnimsSolar;
 import yesman.epicfight.api.animation.types.*;
 import yesman.epicfight.api.asset.AssetAccessor;
 import yesman.epicfight.world.capabilities.EpicFightCapabilities;
@@ -50,48 +46,6 @@ public class MobClashBladeMixin {
             return;
         }
 
-        // Auto clash while playing animation
-        if (defender instanceof AegisHerobrineEntity
-                && defenderDynamicAnimation == AnimsEnderAegis.ENDER_AEGIS_INNATE
-                && defenderEntityState.getLevel() == 3) {
-            cir.setReturnValue(true);
-            return;
-        }
-
-    }
-
-    @Inject(method = "customPreAdditionClashBlade", at = @At("HEAD"), cancellable = true)
-    private static void customLogicBeforeClashing(LivingAttackEvent livingAttackEvent,
-                                                  LivingEntityPatch<?> defenderLivingEntityPatch,
-                                                  AssetAccessor<? extends StaticAnimation> defenderDynamicAnimation,
-                                                  EntityState defenderEntityState, Entity attacker,
-                                                  Entity defender, int clashBy,
-                                                  CallbackInfo ci) {
-        if (defender instanceof LivingEntity livingEntity
-                && defender.level() instanceof ServerLevel serverLevel) {
-            // Herobrine playing animation
-            if (clashBy != 0) {
-                if (ModList.get().isLoaded("efn")) {
-                    if (defender instanceof AegisHerobrineEntity || defender instanceof GlaiveHerobrineEntity
-                            || defender instanceof SledgehammerHerobrineEntity || defender instanceof ReaperHerobrineEntity
-                            || defender instanceof SwordsmanHerobrineEntity || defender instanceof ShadowHerobrineEntity) {
-//                        HerobrineMob herobrineMob = (HerobrineMob) defender;
-//                        if (herobrineMob.getLivingEntityPatch() != null) {
-//                            EpicFightNightFallUtil.playEfnGuardHit(herobrineMob.getLivingEntityPatch(), herobrineMob.getEfnGuardHitState(), livingAttackEvent.getSource());
-//                            herobrineMob.postPlayEfnGuardHit();
-//                        }
-                    }
-                } else {
-                    if (defender instanceof AegisHerobrineEntity || defender instanceof GlaiveHerobrineEntity
-                            || defender instanceof SledgehammerHerobrineEntity || defender instanceof ReaperHerobrineEntity) {
-                        defenderLivingEntityPatch.playAnimationSynchronized(AnimsAgony.AGONY_GUARD_HIT_1, 0.0F);
-                    }
-                    if (defender instanceof SwordsmanHerobrineEntity) {
-                        defenderLivingEntityPatch.playAnimationSynchronized(AnimsSolar.SOLAR_GUARD_HIT, 0.0F);
-                    }
-                }
-            }
-        }
     }
 
     @Inject(method = "blacklistClashBladeAnimation", at = @At("HEAD"), cancellable = true)

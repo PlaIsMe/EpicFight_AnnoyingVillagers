@@ -1,6 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.util;
 
-import com.pla.annoyingvillagers.rig.RigAnimationId;
+import com.pla.annoyinglib.rig.RigAnimationId;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVAnimations;
 import net.minecraft.world.entity.LivingEntity;
 import yesman.epicfight.api.asset.AssetAccessor;

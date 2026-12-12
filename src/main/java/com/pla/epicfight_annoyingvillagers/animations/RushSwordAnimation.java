@@ -2,9 +2,9 @@ package com.pla.epicfight_annoyingvillagers.animations;
 
 import com.pla.annoyingvillagers.AnnoyingVillagers;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
-import com.pla.annoyingvillagers.network.ClientboundMuteExplosionAtPos;
+import com.pla.annoyinglib.network.ClientboundMuteExplosionAtPos;
 import com.pla.annoyingvillagers.network.ClientboundWoopieSwordWindFx;
-import com.pla.annoyingvillagers.task.DelayedTask;
+import com.pla.annoyinglib.task.DelayedTask;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

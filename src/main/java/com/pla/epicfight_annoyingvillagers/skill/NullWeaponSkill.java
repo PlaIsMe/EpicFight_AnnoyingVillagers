@@ -1,13 +1,19 @@
 package com.pla.epicfight_annoyingvillagers.skill;
 
-import com.pla.annoyingvillagers.clazz.NullWeapon;
+import com.pla.herobrine_vessels.entity.NullSwordEntity;
+import com.pla.herobrine_vessels.entity.NullShovelEntity;
+import com.pla.herobrine_vessels.entity.NullPickaxeEntity;
+import com.pla.herobrine_vessels.entity.NullHoeEntity;
+import com.pla.herobrine_vessels.entity.NullAxeEntity;
+import com.pla.herobrine_vessels.entity.NullSkeletonEntity;
+import com.pla.herobrine_vessels.init.HerobrineVesselsModParticleTypes;
+import com.pla.herobrine_vessels.init.HerobrineVesselsModEntities;
+import com.pla.herobrine_vessels.clazz.NullWeapon;
 import com.pla.annoyingvillagers.entity.*;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVAnimations;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVSkillDataKeys;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVSkills;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModParticleTypes;
-import com.pla.annoyingvillagers.item.NullWeaponItem;
+import com.pla.herobrine_vessels.item.NullWeaponItem;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -298,11 +304,11 @@ public class NullWeaponSkill extends WeaponInnateSkill {
 
     private static void syncWeaponsForStack(ServerLevel serverLevel, Player player, CompoundTag data, int stack) {
         int available = getClampedStack(stack);
-        syncWeaponForStack(serverLevel, player, data, available, 1, "NullPickaxeUUID", AnnoyingVillagersModEntities.NULL_PICKAXE.get(), NullPickaxeEntity.class);
-        syncWeaponForStack(serverLevel, player, data, available, 2, "NullAxeUUID", AnnoyingVillagersModEntities.NULL_AXE.get(), NullAxeEntity.class);
-        syncWeaponForStack(serverLevel, player, data, available, 3, "NullHoeUUID", AnnoyingVillagersModEntities.NULL_HOE.get(), NullHoeEntity.class);
-        syncWeaponForStack(serverLevel, player, data, available, 4, "NullShovelUUID", AnnoyingVillagersModEntities.NULL_SHOVEL.get(), NullShovelEntity.class);
-        syncWeaponForStack(serverLevel, player, data, available, 5, "NullSwordUUID", AnnoyingVillagersModEntities.NULL_SWORD.get(), NullSwordEntity.class);
+        syncWeaponForStack(serverLevel, player, data, available, 1, "NullPickaxeUUID", HerobrineVesselsModEntities.NULL_PICKAXE.get(), NullPickaxeEntity.class);
+        syncWeaponForStack(serverLevel, player, data, available, 2, "NullAxeUUID", HerobrineVesselsModEntities.NULL_AXE.get(), NullAxeEntity.class);
+        syncWeaponForStack(serverLevel, player, data, available, 3, "NullHoeUUID", HerobrineVesselsModEntities.NULL_HOE.get(), NullHoeEntity.class);
+        syncWeaponForStack(serverLevel, player, data, available, 4, "NullShovelUUID", HerobrineVesselsModEntities.NULL_SHOVEL.get(), NullShovelEntity.class);
+        syncWeaponForStack(serverLevel, player, data, available, 5, "NullSwordUUID", HerobrineVesselsModEntities.NULL_SWORD.get(), NullSwordEntity.class);
     }
 
     private static void killOwnedNullSkeletons(ServerLevel serverLevel, Player player) {
@@ -361,7 +367,7 @@ public class NullWeaponSkill extends WeaponInnateSkill {
 
                 for (particleIndex = 0; particleIndex < 1; ++particleIndex) {
                     livingEntityPatch.getOriginal().level().addParticle(
-                            AnnoyingVillagersModParticleTypes.NULL.get(),
+                            HerobrineVesselsModParticleTypes.NULL.get(),
                             (double) toolLeftTransform.m30 + livingEntityPatch.getOriginal().getX(),
                             (double) toolLeftTransform.m31 + ((Player) livingEntityPatch.getOriginal()).getY(),
                             (double) toolLeftTransform.m32 + ((Player) livingEntityPatch.getOriginal()).getZ(),
@@ -373,7 +379,7 @@ public class NullWeaponSkill extends WeaponInnateSkill {
 
                 for (particleIndex = 0; particleIndex < 1; ++particleIndex) {
                     livingEntityPatch.getOriginal().level().addParticle(
-                            AnnoyingVillagersModParticleTypes.NULL.get(),
+                            HerobrineVesselsModParticleTypes.NULL.get(),
                             (double) toolLeftTransform.m30 + livingEntityPatch.getOriginal().getX(),
                             (double) toolLeftTransform.m31 + ((Player) livingEntityPatch.getOriginal()).getY(),
                             (double) toolLeftTransform.m32 + ((Player) livingEntityPatch.getOriginal()).getZ(),
@@ -403,7 +409,7 @@ public class NullWeaponSkill extends WeaponInnateSkill {
                 jointTransform.translate(new Vec3f(0.0F, 0.0F, -((new Random()).nextFloat() * 4.0F)));
 
                 livingEntityPatch.getOriginal().level().addParticle(
-                        AnnoyingVillagersModParticleTypes.NULL.get(),
+                        HerobrineVesselsModParticleTypes.NULL.get(),
                         (double) jointTransform.m30 + livingEntityPatch.getOriginal().getX(),
                         (double) jointTransform.m31 + ((Player) livingEntityPatch.getOriginal()).getY(),
                         (double) jointTransform.m32 + ((Player) livingEntityPatch.getOriginal()).getZ(),
@@ -412,7 +418,7 @@ public class NullWeaponSkill extends WeaponInnateSkill {
                         ((new Random()).nextFloat() - 0.5F) * 0.15F
                 );
                 livingEntityPatch.getOriginal().level().addParticle(
-                        AnnoyingVillagersModParticleTypes.NULL.get(),
+                        HerobrineVesselsModParticleTypes.NULL.get(),
                         (double) jointTransform.m30 + livingEntityPatch.getOriginal().getX(),
                         (double) jointTransform.m31 + ((Player) livingEntityPatch.getOriginal()).getY(),
                         (double) jointTransform.m32 + ((Player) livingEntityPatch.getOriginal()).getZ(),
@@ -424,7 +430,7 @@ public class NullWeaponSkill extends WeaponInnateSkill {
 
             for (particleIndex = 0; particleIndex < 14; ++particleIndex) {
                 livingEntityPatch.getOriginal().level().addParticle(
-                        AnnoyingVillagersModParticleTypes.NULL.get(),
+                        HerobrineVesselsModParticleTypes.NULL.get(),
                         livingEntityPatch.getOriginal().getX(),
                         livingEntityPatch.getOriginal().getY() + 0.029999999329447746D,
                         livingEntityPatch.getOriginal().getZ(),
@@ -453,7 +459,7 @@ public class NullWeaponSkill extends WeaponInnateSkill {
                 );
 
                 livingEntityPatch.getOriginal().level().addParticle(
-                        AnnoyingVillagersModParticleTypes.NULL.get(),
+                        HerobrineVesselsModParticleTypes.NULL.get(),
                         (double) jointTransform.m30 + livingEntityPatch.getOriginal().getX() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m31 + livingEntityPatch.getOriginal().getY() + (double) (((new Random()).nextFloat() + 0.1F) * 0.55F),
                         (double) jointTransform.m32 + livingEntityPatch.getOriginal().getZ() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
@@ -483,7 +489,7 @@ public class NullWeaponSkill extends WeaponInnateSkill {
                 );
 
                 livingEntityPatch.getOriginal().level().addParticle(
-                        AnnoyingVillagersModParticleTypes.NULL.get(),
+                        HerobrineVesselsModParticleTypes.NULL.get(),
                         (double) jointTransform.m30 + livingEntityPatch.getOriginal().getX() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m31 + livingEntityPatch.getOriginal().getY() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m32 + livingEntityPatch.getOriginal().getZ() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
@@ -513,7 +519,7 @@ public class NullWeaponSkill extends WeaponInnateSkill {
                 );
 
                 livingEntityPatch.getOriginal().level().addParticle(
-                        AnnoyingVillagersModParticleTypes.NULL.get(),
+                        HerobrineVesselsModParticleTypes.NULL.get(),
                         (double) jointTransform.m30 + livingEntityPatch.getOriginal().getX() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m31 + livingEntityPatch.getOriginal().getY() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m32 + livingEntityPatch.getOriginal().getZ() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
@@ -543,7 +549,7 @@ public class NullWeaponSkill extends WeaponInnateSkill {
                 );
 
                 livingEntityPatch.getOriginal().level().addParticle(
-                        AnnoyingVillagersModParticleTypes.NULL.get(),
+                        HerobrineVesselsModParticleTypes.NULL.get(),
                         (double) jointTransform.m30 + livingEntityPatch.getOriginal().getX() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m31 + livingEntityPatch.getOriginal().getY() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m32 + livingEntityPatch.getOriginal().getZ() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
@@ -573,7 +579,7 @@ public class NullWeaponSkill extends WeaponInnateSkill {
                 );
 
                 livingEntityPatch.getOriginal().level().addParticle(
-                        AnnoyingVillagersModParticleTypes.NULL.get(),
+                        HerobrineVesselsModParticleTypes.NULL.get(),
                         (double) jointTransform.m30 + livingEntityPatch.getOriginal().getX() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m31 + livingEntityPatch.getOriginal().getY() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m32 + livingEntityPatch.getOriginal().getZ() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
@@ -603,7 +609,7 @@ public class NullWeaponSkill extends WeaponInnateSkill {
                 );
 
                 livingEntityPatch.getOriginal().level().addParticle(
-                        AnnoyingVillagersModParticleTypes.NULL.get(),
+                        HerobrineVesselsModParticleTypes.NULL.get(),
                         (double) jointTransform.m30 + livingEntityPatch.getOriginal().getX() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m31 + livingEntityPatch.getOriginal().getY() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m32 + livingEntityPatch.getOriginal().getZ() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
@@ -633,7 +639,7 @@ public class NullWeaponSkill extends WeaponInnateSkill {
                 );
 
                 livingEntityPatch.getOriginal().level().addParticle(
-                        AnnoyingVillagersModParticleTypes.NULL.get(),
+                        HerobrineVesselsModParticleTypes.NULL.get(),
                         (double) jointTransform.m30 + livingEntityPatch.getOriginal().getX() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m31 + livingEntityPatch.getOriginal().getY() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m32 + livingEntityPatch.getOriginal().getZ() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
@@ -663,7 +669,7 @@ public class NullWeaponSkill extends WeaponInnateSkill {
                 );
 
                 livingEntityPatch.getOriginal().level().addParticle(
-                        AnnoyingVillagersModParticleTypes.NULL.get(),
+                        HerobrineVesselsModParticleTypes.NULL.get(),
                         (double) jointTransform.m30 + livingEntityPatch.getOriginal().getX() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m31 + livingEntityPatch.getOriginal().getY() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m32 + livingEntityPatch.getOriginal().getZ() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
@@ -693,7 +699,7 @@ public class NullWeaponSkill extends WeaponInnateSkill {
                 );
 
                 livingEntityPatch.getOriginal().level().addParticle(
-                        AnnoyingVillagersModParticleTypes.NULL.get(),
+                        HerobrineVesselsModParticleTypes.NULL.get(),
                         (double) jointTransform.m30 + livingEntityPatch.getOriginal().getX() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m31 + livingEntityPatch.getOriginal().getY() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),
                         (double) jointTransform.m32 + livingEntityPatch.getOriginal().getZ() + (double) (((new Random()).nextFloat() - 0.5F) * 0.55F),

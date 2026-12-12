@@ -1,10 +1,10 @@
 package com.pla.epicfight_annoyingvillagers.skill;
 
-import com.pla.annoyingvillagers.AnnoyingVillagers;
+import com.pla.herobrine_vessels.init.HerobrineVesselsModSounds;
+import com.pla.epicfight_annoyingvillagers.EpicFightAnnoyingVillagers;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVSkills;
 import com.pla.epicfight_annoyingvillagers.gameasset.AnimsEnderAegis;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
-import com.pla.annoyingvillagers.item.EnderAegisItem;
+import com.pla.herobrine_vessels.item.EnderAegisItem;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
@@ -35,7 +35,7 @@ import yesman.epicfight.world.entity.eventlistener.TakeDamageEvent;
 import java.util.Objects;
 import java.util.UUID;
 
-@Mod.EventBusSubscriber(modid = AnnoyingVillagers.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@Mod.EventBusSubscriber(modid = EpicFightAnnoyingVillagers.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class EnderAegisSkill extends WeaponInnateSkill {
     private static final UUID EVENT_UUID = UUID.fromString("348aa19d-7c78-4959-9639-00c467ed258d");
     private static final float RESOURCE_PER_PARRY = 5.0F;
@@ -190,7 +190,7 @@ public class EnderAegisSkill extends WeaponInnateSkill {
 
         if (EnderAegisItem.isSecondForm(itemStack)) {
             if (!itemStack.getOrCreateTag().getBoolean(EnderAegisItem.AWAKEN_SOUND_PLAYED_TAG)) {
-                player.playSound(AnnoyingVillagersModSounds.ELITE_HEROBRINE_WEAPON_SCREAMING.get(), 0.5F, 1.0F);
+                player.playSound(HerobrineVesselsModSounds.ELITE_HEROBRINE_WEAPON_SCREAMING.get(), 0.5F, 1.0F);
                 itemStack.getOrCreateTag().putBoolean(EnderAegisItem.AWAKEN_SOUND_PLAYED_TAG, true);
             }
         } else if (itemStack.hasTag() && itemStack.getTag() != null) {

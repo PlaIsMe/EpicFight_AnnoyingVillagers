@@ -1,5 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.gameasset;
 
+import com.pla.annoyinglib.init.AnnoyingLibModSounds;
 import com.hm.efn.gameasset.EFNAnimations;
 import com.merlin204.avalon.epicfight.animations.AvalonAttackAnimation;
 import com.merlin204.avalon.util.AvalonAnimationUtils;
@@ -9,11 +10,10 @@ import com.pla.epicfight_annoyingvillagers.animations.RushSwordAnimation;
 import com.pla.annoyingvillagers.entity.BlackFireEntity;
 import com.pla.annoyingvillagers.entity.ElectricPhaseEntity;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
-import com.pla.annoyingvillagers.item.DiamondAttractorSwordItem;
+import com.pla.annoyinglib.item.DiamondAttractorSwordItem;
 import com.pla.annoyingvillagers.item.ThunderDiamondBladeItem;
-import com.pla.annoyingvillagers.network.ClientboundDiamondAttractorFx;
-import com.pla.annoyingvillagers.network.ClientboundMuteExplosionAtPos;
+import com.pla.annoyinglib.network.ClientboundDiamondAttractorFx;
+import com.pla.annoyinglib.network.ClientboundMuteExplosionAtPos;
 import com.pla.annoyingvillagers.network.ClientboundWoopieSwordWindFx;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import net.minecraft.core.BlockPos;
@@ -220,7 +220,7 @@ public class AnimsAVSword {
                                                 entity.getX(),
                                                 entity.getY(),
                                                 entity.getZ(),
-                                                AnnoyingVillagersModSounds.DIAMOND_ATTRACTOR.get(),
+                                                AnnoyingLibModSounds.DIAMOND_ATTRACTOR.get(),
                                                 entity instanceof Player ? SoundSource.PLAYERS : SoundSource.HOSTILE,
                                                 1.0F,
                                                 1.0F

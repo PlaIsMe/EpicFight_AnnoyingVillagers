@@ -1,6 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.event;
 
-import com.pla.annoyingvillagers.rig.RigStunEscapeEntity;
+import com.pla.annoyinglib.rig.RigStunEscapeEntity;
 import com.pla.epicfight_annoyingvillagers.EpicFightAnnoyingVillagers;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import net.minecraft.world.entity.Mob;

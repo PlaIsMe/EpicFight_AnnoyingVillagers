@@ -1,8 +1,8 @@
 package com.pla.epicfight_annoyingvillagers.mixin.annoyingvillagers;
 
-import com.pla.annoyingvillagers.clazz.AVNpc;
-import com.pla.annoyingvillagers.clazz.IdleAnimation;
-import com.pla.annoyingvillagers.rig.RigAnimationController;
+import com.pla.annoyinglib.clazz.AVNpc;
+import com.pla.annoyinglib.clazz.IdleAnimation;
+import com.pla.annoyinglib.rig.RigAnimationController;
 import com.pla.epicfight_annoyingvillagers.advancedmobpatch.AdvancedMobPatch;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import com.pla.epicfight_annoyingvillagers.util.EscapeAnimationCompat;
@@ -27,13 +27,13 @@ public abstract class AVNpcIdleAnimationMixin {
     @Inject(method = "isIdleAnimationGoalAvailable", at = @At("HEAD"), cancellable = true)
     private void idleAnimationAvailable(CallbackInfoReturnable<Boolean> cir) {
         AVNpc self = (AVNpc) (Object) this;
-        if (EpicFightCapabilities.getEntityPatch(self, LivingEntityPatch.class) != null) cir.setReturnValue(true);
+        if (EpicFightCapabilities.getEntityPatch(self, AdvancedMobPatch.class) != null) cir.setReturnValue(true);
     }
 
     @Inject(method = "canStartIdleAnimationGoal", at = @At("HEAD"), cancellable = true)
     private void canStartIdle(IdleAnimation choice, CallbackInfoReturnable<Boolean> cir) {
         AVNpc self = (AVNpc) (Object) this;
-        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self, LivingEntityPatch.class);
+        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self, AdvancedMobPatch.class);
         if (patch == null) return;
         if (self.isLocked() || self.isUsingItem()
                 || self.isSleeping() || self.isRecoveryActionActive() || self.isRecoveryDigging()
@@ -50,7 +50,7 @@ public abstract class AVNpcIdleAnimationMixin {
     @Inject(method = "canContinueIdleAnimationGoal", at = @At("HEAD"), cancellable = true)
     private void canContinueIdle(IdleAnimation choice, int ticksLeft, CallbackInfoReturnable<Boolean> cir) {
         AVNpc self = (AVNpc) (Object) this;
-        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self, LivingEntityPatch.class);
+        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self, AdvancedMobPatch.class);
         if (patch == null) return;
         if (this.av_efm$idleAnimation == null || self.isLocked()
                 || self.isUsingItem() || self.isSleeping() || self.isStrolling()
@@ -66,7 +66,7 @@ public abstract class AVNpcIdleAnimationMixin {
     @Inject(method = "onIdleAnimationGoalStart", at = @At("HEAD"), cancellable = true)
     private void startIdle(IdleAnimation choice, CallbackInfo ci) {
         AVNpc self = (AVNpc) (Object) this;
-        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self, LivingEntityPatch.class);
+        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self, AdvancedMobPatch.class);
         if (patch == null) return;
         this.av_efm$idleAnimation = IdleAnimationUtil.resolveIdleAnimation(choice);
         if (this.av_efm$idleAnimation != null && !self.level().isClientSide()) {
@@ -88,7 +88,7 @@ public abstract class AVNpcIdleAnimationMixin {
         if (this.av_efm$idleAnimation == null) return;
         EscapeAnimationCompat.stop(self, this.av_efm$idleAnimation);
         this.av_efm$idleAnimation = null;
-        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self, LivingEntityPatch.class);
+        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self, AdvancedMobPatch.class);
         if (patch instanceof AdvancedMobPatch<?> advanced) advanced.unlockCombatActions(this);
         ci.cancel();
     }

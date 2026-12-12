@@ -1,9 +1,9 @@
 package com.pla.epicfight_annoyingvillagers.event;
 
 import com.pla.annoyingvillagers.item.DNAxHookedSwordItem;
-import com.pla.annoyingvillagers.item.DiamondBlasterSwordItem;
+import com.pla.annoyinglib.item.DiamondBlasterSwordItem;
 import com.pla.annoyingvillagers.potion.ObedienceMobEffect;
-import com.pla.annoyingvillagers.util.CommonUtil;
+import com.pla.annoyinglib.util.CommonUtil;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVAnimations;
 import com.pla.epicfight_annoyingvillagers.gameasset.AnimsAVSword;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;

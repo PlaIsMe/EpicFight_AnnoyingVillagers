@@ -1,6 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.mixin;
 
-import com.pla.annoyingvillagers.item.DemoniacVoltageReaverItem;
+import com.pla.herobrine_vessels.item.DemoniacVoltageReaverItem;
 import com.pla.epicfight_annoyingvillagers.advancedmobpatch.AdvancedMobPatch;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;

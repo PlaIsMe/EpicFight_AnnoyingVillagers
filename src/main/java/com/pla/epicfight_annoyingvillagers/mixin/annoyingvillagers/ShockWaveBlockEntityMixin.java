@@ -1,6 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.mixin.annoyingvillagers;
 
-import com.pla.annoyingvillagers.entity.ShockWaveBlockEntity;
+import com.pla.annoyinglib.entity.ShockWaveBlockEntity;
 import com.pla.epicfight_annoyingvillagers.gameasset.AnimsLegendarySword;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import java.util.Objects;

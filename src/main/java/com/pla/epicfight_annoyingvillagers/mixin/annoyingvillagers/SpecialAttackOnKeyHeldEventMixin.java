@@ -1,7 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.mixin.annoyingvillagers;
 
 import com.pla.annoyingvillagers.event.SpecialAttackOnKeyHeldEvent;
-import com.pla.annoyingvillagers.item.TransporterFragmentItem;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVAnimations;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import java.util.Objects;
@@ -35,12 +34,6 @@ public abstract class SpecialAttackOnKeyHeldEventMixin {
             cir.setReturnValue(false);
             return;
         }
-        if (entity instanceof Player player
-                && (player.getMainHandItem().getItem() instanceof TransporterFragmentItem
-                || player.getOffhandItem().getItem() instanceof TransporterFragmentItem)) {
-            cir.setReturnValue(true);
-            return;
-        }
         if (entity.level() instanceof ServerLevel) {
             if (dynamicAnimation != Animations.EMPTY_ANIMATION) {
                 cir.setReturnValue(false);
@@ -49,21 +42,6 @@ public abstract class SpecialAttackOnKeyHeldEventMixin {
         }
         cir.setReturnValue(true);
         return;
-    }
-
-    // Capture the entity from execute because the AV animation hook has no arguments.
-    @Redirect(method = "execute(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;)V",
-            at = @At(value = "INVOKE", target = "Lcom/pla/annoyingvillagers/event/SpecialAttackOnKeyHeldEvent;playPortalSummonAnimation()V"))
-    private static void playPortalSummonAnimation(LevelAccessor world, Entity entity, Vec3 crosshairTarget) {
-        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(entity, LivingEntityPatch.class);
-        if (patch != null && !entity.level().isClientSide()) {
-            boolean offHandOnly = entity instanceof Player player
-                    && player.getOffhandItem().getItem() instanceof TransporterFragmentItem
-                    && !(player.getMainHandItem().getItem() instanceof TransporterFragmentItem);
-            patch.playAnimationSynchronized(offHandOnly
-                    ? AVAnimations.POINT_LEFT_HAND_TOWARD
-                    : AVAnimations.PORTAL_SUMMON, 0.0F);
-        }
     }
 
     // Capture the entity from execute because the AV animation hook has no arguments.

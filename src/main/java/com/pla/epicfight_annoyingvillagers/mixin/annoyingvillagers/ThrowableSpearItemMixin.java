@@ -1,6 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.mixin.annoyingvillagers;
 
-import com.pla.annoyingvillagers.clazz.ThrowableSpearItem;
+import com.pla.annoyinglib.clazz.ThrowableSpearItem;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

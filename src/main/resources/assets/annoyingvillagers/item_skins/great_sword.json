@@ -1,5 +1,5 @@
 {
-	"renderer": "annoyingvillagers:great_sword",
+	"renderer": "epicfight_annoyingvillagers:great_sword",
     "trail": {
     	"color": [51, 235, 203],
     	"begin_pos": [0.0, 0.0, -0.25],

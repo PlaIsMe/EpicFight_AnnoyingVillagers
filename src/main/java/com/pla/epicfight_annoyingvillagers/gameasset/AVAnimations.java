@@ -1,9 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.gameasset;
 
-import com.pla.annoyingvillagers.rig.RigAnimationId;
-import com.pla.epicfight_annoyingvillagers.util.GoalAnimationCompat;
 import com.pla.epicfight_annoyingvillagers.EpicFightAnnoyingVillagers;
-import com.pla.annoyingvillagers.entity.goal.HerobrineEscapeHoleGoal;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -43,24 +40,11 @@ public class AVAnimations {
     public static AnimationManager.AnimationAccessor<StaticAnimation> HOOK_HAND_RIGHT_TOP;
     public static AnimationManager.AnimationAccessor<StaticAnimation> IDLE_BREAK;
     public static AnimationManager.AnimationAccessor<ActionAnimation> PLACE_BLOCK;
-    public static AnimationManager.AnimationAccessor<StaticAnimation> KNOCKED_ELITE;
-    public static AnimationManager.AnimationAccessor<StaticAnimation> EATING_ELITE_1;
-    public static AnimationManager.AnimationAccessor<StaticAnimation> EATING_ELITE_2;
-    public static AnimationManager.AnimationAccessor<StaticAnimation> EATING_ELITE_3;
-    public static AnimationManager.AnimationAccessor<StaticAnimation> EATING_ELITE_4;
-    public static AnimationManager.AnimationAccessor<StaticAnimation> HEROBRINE_ANIMATE;
-    public static AnimationManager.AnimationAccessor<StaticAnimation> LOW_CLONE_ESCAPE;
     public static AnimationManager.AnimationAccessor<MovementAnimation> HEROBRINE_RUN;
-    public static AnimationManager.AnimationAccessor<StaticAnimation> PLAYER_HEROBRINE_POSSESSION;
-    public static AnimationManager.AnimationAccessor<StaticAnimation> HEROBRINE_SACRIFICING;
-    public static AnimationManager.AnimationAccessor<StaticAnimation> HEROBRINE_ASSISTANCE;
-    public static AnimationManager.AnimationAccessor<StaticAnimation> HEROBRINE_STAGE_CHANGE;
-    public static AnimationManager.AnimationAccessor<ActionAnimation> PORTAL_SUMMON;
     public static AnimationManager.AnimationAccessor<StaticAnimation> LAYING_DEATH;
     public static AnimationManager.AnimationAccessor<LongHitAnimation> LAYING_DEATH_DEAD;
     public static AnimationManager.AnimationAccessor<ActionAnimation> HOOK_GUN;
     public static AnimationManager.AnimationAccessor<StaticAnimation> ZIPLINE;
-    public static AnimationManager.AnimationAccessor<DodgeAnimation> FLY_UP;
     public static AnimationManager.AnimationAccessor<StaticAnimation> DIG_MAINHAND;
     public static AnimationManager.AnimationAccessor<StaticAnimation> USE_MAINHAND;
     public static AnimationManager.AnimationAccessor<StaticAnimation> EAT_MAINHAND;
@@ -103,22 +87,13 @@ public class AVAnimations {
                 accessor -> new StaticAnimation(true, accessor, humanoidArmature));
         POINT_LEFT_HAND_TOWARD = builder.nextAccessor("biped/living/point_left_hand_toward",
                 accessor -> new StaticAnimation(false, accessor, humanoidArmature)
-                        .addState(EntityState.CAN_BASIC_ATTACK, false)
-                        .addEvents(AnimationEvent.InTimeEvent.create(0.25F, (patch, self, params) ->
-                                GoalAnimationCompat.castPointAction(patch.getOriginal(),
-                                        RigAnimationId.POINT_LEFT_HAND_TOWARD), AnimationEvent.Side.SERVER)));
+                        .addState(EntityState.CAN_BASIC_ATTACK, false));
         POINT_LEFT_HAND_UP = builder.nextAccessor("biped/living/point_left_hand_up",
                 accessor -> new StaticAnimation(false, accessor, humanoidArmature)
-                        .addState(EntityState.CAN_BASIC_ATTACK, false)
-                        .addEvents(AnimationEvent.InTimeEvent.create(0.25F, (patch, self, params) ->
-                                GoalAnimationCompat.castPointAction(patch.getOriginal(),
-                                        RigAnimationId.POINT_LEFT_HAND_UP), AnimationEvent.Side.SERVER)));
+                        .addState(EntityState.CAN_BASIC_ATTACK, false));
         POINT_LEFT_HAND_MIDDLE = builder.nextAccessor("biped/living/point_left_hand_middle",
                 accessor -> new StaticAnimation(false, accessor, humanoidArmature)
-                        .addState(EntityState.CAN_BASIC_ATTACK, false)
-                        .addEvents(AnimationEvent.InTimeEvent.create(0.25F, (patch, self, params) ->
-                                GoalAnimationCompat.castPointAction(patch.getOriginal(),
-                                        RigAnimationId.POINT_LEFT_HAND_MIDDLE), AnimationEvent.Side.SERVER)));
+                        .addState(EntityState.CAN_BASIC_ATTACK, false));
         STUN_BACK = builder.nextAccessor("biped/living/stun_back",
                 accessor -> new LongHitAnimation(0.05F, accessor, humanoidArmature));
         SUPER_KNOCK_BACK = builder.nextAccessor("biped/living/super_knock_back",
@@ -187,34 +162,6 @@ public class AVAnimations {
                 accessor -> new ActionAnimation(0.0F, accessor, humanoidArmature));
         HEROBRINE_RUN = builder.nextAccessor("biped/living/herobrine_run",
                 accessor -> new MovementAnimation(0.1F, true, accessor, humanoidArmature));
-        HEROBRINE_ANIMATE = builder.nextAccessor("biped/living/herobrine_animate",
-                accessor -> new StaticAnimation(false, accessor, humanoidArmature));
-        LOW_CLONE_ESCAPE = builder.nextAccessor("biped/living/low_clone_escape",
-                accessor -> new StaticAnimation(true, accessor, humanoidArmature));
-        KNOCKED_ELITE = builder.nextAccessor("biped/living/knocked_elite",
-                accessor -> new StaticAnimation(true, accessor, humanoidArmature));
-        EATING_ELITE_1 = builder.nextAccessor("biped/living/eating_elite_1",
-                accessor -> new StaticAnimation(true, accessor, humanoidArmature));
-        EATING_ELITE_2 = builder.nextAccessor("biped/living/eating_elite_2",
-                accessor -> new StaticAnimation(true, accessor, humanoidArmature));
-        EATING_ELITE_3 = builder.nextAccessor("biped/living/eating_elite_3",
-                accessor -> new StaticAnimation(true, accessor, humanoidArmature));
-        EATING_ELITE_4 = builder.nextAccessor("biped/living/eating_elite_4",
-                accessor -> new StaticAnimation(true, accessor, humanoidArmature));
-        PLAYER_HEROBRINE_POSSESSION = builder.nextAccessor("biped/living/player_herobrine_possession",
-                accessor -> new StaticAnimation(false, accessor, humanoidArmature));
-        HEROBRINE_SACRIFICING = builder.nextAccessor("biped/living/herobrine_sacrificing",
-                accessor -> new StaticAnimation(true, accessor, humanoidArmature));
-        HEROBRINE_ASSISTANCE = builder.nextAccessor("biped/living/herobrine_assistance",
-                accessor -> new StaticAnimation(true, accessor, humanoidArmature));
-        HEROBRINE_STAGE_CHANGE = builder.nextAccessor("biped/living/herobrine_stage_change",
-                accessor -> new StaticAnimation(true, accessor, humanoidArmature));
-        PORTAL_SUMMON = builder.nextAccessor("biped/living/portal_summon",
-                accessor -> new ActionAnimation(0.05F, Float.MAX_VALUE, accessor, humanoidArmature)
-                        .addState(EntityState.MOVEMENT_LOCKED, true)
-                        .addState(EntityState.CAN_BASIC_ATTACK, false)
-                        .addState(EntityState.CAN_SKILL_EXECUTION, false)
-                        .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, false));
         LAYING_DEATH = builder.nextAccessor("biped/living/laying_death",
                 (accessor) -> new StaticAnimation(true, accessor, humanoidArmature)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true)
@@ -246,30 +193,5 @@ public class AVAnimations {
                         .addStateRemoveOld(EntityState.CAN_BASIC_ATTACK, false)
                         .addStateRemoveOld(EntityState.CAN_SKILL_EXECUTION, false)
                         .addStateRemoveOld(EntityState.INACTION, true));
-        FLY_UP = builder.nextAccessor("biped/living/fly_up", accessor ->
-                new DodgeAnimation(0.0f, 0.15f, accessor, 0.4f, 1.4f, Armatures.BIPED)
-                        .addProperty(AnimationProperty.ActionAnimationProperty.MOVE_VERTICAL, true)
-                        .addProperty(AnimationProperty.ActionAnimationProperty.STOP_MOVEMENT, false)
-                        .addEvents(
-                                AnimationEvent.InTimeEvent.create(0.05F, (patch, animation, parameters) -> {
-                                    if (patch.getOriginal() instanceof Mob mob) HerobrineEscapeHoleGoal.placeFlyUpPillarBlock(mob, 0);
-                                }, AnimationEvent.Side.SERVER),
-                                AnimationEvent.InTimeEvent.create(0.1F, (patch, animation, parameters) -> {
-                                    if (patch.getOriginal() instanceof Mob mob) HerobrineEscapeHoleGoal.placeFlyUpPillarBlock(mob, 1);
-                                }, AnimationEvent.Side.SERVER),
-                                AnimationEvent.InTimeEvent.create(0.15F, (patch, animation, parameters) -> {
-                                    if (patch.getOriginal() instanceof Mob mob) HerobrineEscapeHoleGoal.placeFlyUpPillarBlock(mob, 2);
-                                }, AnimationEvent.Side.SERVER),
-                                AnimationEvent.InTimeEvent.create(0.2F, (patch, animation, parameters) -> {
-                                    if (patch.getOriginal() instanceof Mob mob) HerobrineEscapeHoleGoal.placeFlyUpPillarBlock(mob, 3);
-                                }, AnimationEvent.Side.SERVER))
-                        .addEvents(AnimationEvent.InTimeEvent.create(0.05f, Animations.ReusableSources.PLAY_SOUND, AnimationEvent.Side.CLIENT)
-                                .params(EpicFightSounds.ENTITY_MOVE.get()), AnimationEvent.InTimeEvent.create(
-                                0.05f, (livingEntityPatch, assetAccessor, animationParameters) ->
-                                {
-                                    LivingEntity entity = livingEntityPatch.getOriginal();
-                                    entity.level().addParticle(EpicFightParticles.WHITE_AFTERIMAGE.get(), entity.getX(), entity.getY(), entity.getZ(), Double.longBitsToDouble(entity.getId()), 0.0F, 0.0F);
-                                }, AnimationEvent.Side.CLIENT
-                        )));
     }
 }

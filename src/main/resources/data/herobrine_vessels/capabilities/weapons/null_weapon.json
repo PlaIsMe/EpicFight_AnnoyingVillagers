@@ -1,0 +1,10 @@
+{
+  "type": "herobrine_vessels:null_weapon",
+  "attributes": {
+    "common": {
+      "impact": 0.7,
+      "max_strikes": 0,
+      "speed_bonus": 0.9
+    }
+  }
+}

@@ -1,12 +1,14 @@
 package com.pla.epicfight_annoyingvillagers.capabilities;
 
+import com.pla.annoyinglib.init.AnnoyingLibModSounds;
+import com.pla.herobrine_vessels.init.HerobrineVesselsModItems;
+import com.pla.annoyinglib.init.AnnoyingLibModItems;
 import java.util.function.Function;
 
 import com.hm.efn.gameasset.animations.*;
 import com.pla.annoyingvillagers.AnnoyingVillagers;
 import com.pla.epicfight_annoyingvillagers.gameasset.*;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
 import com.pla.annoyingvillagers.item.BlueDemonTridentItem;
 import com.pla.annoyingvillagers.item.WoopieTheSwordItem;
 import net.minecraft.resources.ResourceLocation;
@@ -203,7 +205,7 @@ public class AVWeaponCapabilityPresets {
     public static final Function<Item, CapabilityItem.Builder> SHADOW_OBSIDIAN_PILLAR = (item) ->
             WeaponCapability.builder().category(WeaponCategories.SWORD)
                     .styleProvider(
-                            (livingentitypatch) -> livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_SWORD.get()) ? Styles.OCHS : Styles.TWO_HAND)
+                            (livingentitypatch) -> livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(HerobrineVesselsModItems.SHADOW_OBSIDIAN_SWORD.get()) ? Styles.OCHS : Styles.TWO_HAND)
                     .collider(ColliderPreset.FIST)
                     .hitSound(EpicFightSounds.BLUNT_HIT_HARD.get())
                     .canBePlacedOffhand(false)
@@ -233,17 +235,17 @@ public class AVWeaponCapabilityPresets {
                     .livingMotionModifier(Styles.COMMON, LivingMotions.CHASE, AVAnimations.HEROBRINE_RUN)
                     .livingMotionModifier(Styles.COMMON, LivingMotions.BLOCK, AVAnimations.FIST_GUARD)
                     .weaponCombinationPredicator(
-                            (livingentitypatch) -> livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_SWORD.get()));;
+                            (livingentitypatch) -> livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(HerobrineVesselsModItems.SHADOW_OBSIDIAN_SWORD.get()));;
 
     public static final Function<Item, Builder> SHADOW_OBSIDIAN_SWORD = (item) ->
             WeaponCapability.builder()
                     .category(WeaponCategories.SWORD)
                     .canBePlacedOffhand(true)
                     .collider(ColliderPreset.SWORD)
-                    .swingSound(AnnoyingVillagersModSounds.OB_PLACE.get())
+                    .swingSound(AnnoyingLibModSounds.OB_PLACE.get())
                     .hitSound(EpicFightSounds.BLUNT_HIT_HARD.get())
                     .styleProvider(
-                            (livingentitypatch) -> livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_SWORD.get()) ? Styles.TWO_HAND : Styles.ONE_HAND)
+                            (livingentitypatch) -> livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(HerobrineVesselsModItems.SHADOW_OBSIDIAN_SWORD.get()) ? Styles.TWO_HAND : Styles.ONE_HAND)
                     .collider(ColliderPreset.SWORD)
                     .newStyleCombo(Styles.ONE_HAND,
                             AnimsObsidianWeapon.SHADOW_OBSIDIAN_SWORD_AUTO1,
@@ -270,7 +272,7 @@ public class AVWeaponCapabilityPresets {
                     .livingMotionModifier(Styles.ONE_HAND, LivingMotions.BLOCK, AnimsMoonless.MOONLESS_GUARD)
                     .livingMotionModifier(Styles.TWO_HAND, LivingMotions.BLOCK, AVAnimations.FIST_GUARD)
                     .weaponCombinationPredicator(
-                            (livingentitypatch) -> livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_SWORD.get()));
+                            (livingentitypatch) -> livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(HerobrineVesselsModItems.SHADOW_OBSIDIAN_SWORD.get()));
 
     public static final Function<Item, Builder> LEGENDARY_SWORD = (item) ->
             WeaponCapability.builder()
@@ -621,10 +623,10 @@ public class AVWeaponCapabilityPresets {
                             || livingentitypatch.getOriginal().getItemInHand(InteractionHand.MAIN_HAND).getItem().equals(AnnoyingVillagersModItems.EXTERMINATOR_BATTLEAXE_GREEN.get()))
                             && (livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingVillagersModItems.EXTERMINATOR_BATTLEAXE.get())
                             || livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingVillagersModItems.EXTERMINATOR_BATTLEAXE_GREEN.get())))
-                            || ((livingentitypatch.getOriginal().getItemInHand(InteractionHand.MAIN_HAND).getItem().equals(AnnoyingVillagersModItems.GOLDEN_MACE.get())
-                            || livingentitypatch.getOriginal().getItemInHand(InteractionHand.MAIN_HAND).getItem().equals(AnnoyingVillagersModItems.DIAMOND_MACE.get()))
-                            && (livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingVillagersModItems.GOLDEN_MACE.get())
-                            || livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingVillagersModItems.DIAMOND_MACE.get()))) ? Styles.TWO_HAND : Styles.ONE_HAND)
+                            || ((livingentitypatch.getOriginal().getItemInHand(InteractionHand.MAIN_HAND).getItem().equals(AnnoyingLibModItems.GOLDEN_MACE.get())
+                            || livingentitypatch.getOriginal().getItemInHand(InteractionHand.MAIN_HAND).getItem().equals(AnnoyingLibModItems.DIAMOND_MACE.get()))
+                            && (livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingLibModItems.GOLDEN_MACE.get())
+                            || livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingLibModItems.DIAMOND_MACE.get()))) ? Styles.TWO_HAND : Styles.ONE_HAND)
             .collider(ColliderPreset.SWORD)
             .newStyleCombo(Styles.ONE_HAND,
                     AnimsAVAxe.AV_AXE_AUTO1,
@@ -666,10 +668,10 @@ public class AVWeaponCapabilityPresets {
                             || livingentitypatch.getOriginal().getItemInHand(InteractionHand.MAIN_HAND).getItem().equals(AnnoyingVillagersModItems.EXTERMINATOR_BATTLEAXE_GREEN.get()))
                             && (livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingVillagersModItems.EXTERMINATOR_BATTLEAXE.get())
                             || livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingVillagersModItems.EXTERMINATOR_BATTLEAXE_GREEN.get())))
-                            || ((livingentitypatch.getOriginal().getItemInHand(InteractionHand.MAIN_HAND).getItem().equals(AnnoyingVillagersModItems.GOLDEN_MACE.get())
-                            || livingentitypatch.getOriginal().getItemInHand(InteractionHand.MAIN_HAND).getItem().equals(AnnoyingVillagersModItems.DIAMOND_MACE.get()))
-                            && (livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingVillagersModItems.GOLDEN_MACE.get())
-                            || livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingVillagersModItems.DIAMOND_MACE.get()))));
+                            || ((livingentitypatch.getOriginal().getItemInHand(InteractionHand.MAIN_HAND).getItem().equals(AnnoyingLibModItems.GOLDEN_MACE.get())
+                            || livingentitypatch.getOriginal().getItemInHand(InteractionHand.MAIN_HAND).getItem().equals(AnnoyingLibModItems.DIAMOND_MACE.get()))
+                            && (livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingLibModItems.GOLDEN_MACE.get())
+                            || livingentitypatch.getOriginal().getItemInHand(InteractionHand.OFF_HAND).getItem().equals(AnnoyingLibModItems.DIAMOND_MACE.get()))));
 
     public static final Function<Item, Builder> AV_DAGGER = (item) -> WeaponCapability.builder()
             .category(WeaponCategories.DAGGER)
@@ -775,15 +777,15 @@ public class AVWeaponCapabilityPresets {
             .livingMotionModifier(Styles.TWO_HAND, LivingMotions.WALK, Animations.BIPED_WALK);
 
     public static void register(WeaponCapabilityPresetRegistryEvent weaponcapabilitypresetregistryevent) {
-        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "ender_aegis"), AVWeaponCapabilityPresets.ENDER_AEGIS);
-        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "ender_glaive"), AVWeaponCapabilityPresets.ENDER_GLAIVE);
-        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "demoniac_voltage_reaver"), AVWeaponCapabilityPresets.DEMONIAC_VOLTAGE_REAVER);
-        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "obsidian_sledgehammer"), AVWeaponCapabilityPresets.OBSIDIAN_SLEDGEHAMMER);
-        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "ender_slayer_scythe"), AVWeaponCapabilityPresets.ENDER_SLAYER_SCYTHE);
-        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "null_weapon"), AVWeaponCapabilityPresets.NULL_WEAPON);
-        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "obsidian_weapon"), AVWeaponCapabilityPresets.OBSIDIAN_WEAPON);
-        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "shadow_obsidian_pillar"), AVWeaponCapabilityPresets.SHADOW_OBSIDIAN_PILLAR);
-        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "shadow_obsidian_sword"), AVWeaponCapabilityPresets.SHADOW_OBSIDIAN_SWORD);
+        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath("herobrine_vessels", "ender_aegis"), AVWeaponCapabilityPresets.ENDER_AEGIS);
+        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath("herobrine_vessels", "ender_glaive"), AVWeaponCapabilityPresets.ENDER_GLAIVE);
+        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath("herobrine_vessels", "demoniac_voltage_reaver"), AVWeaponCapabilityPresets.DEMONIAC_VOLTAGE_REAVER);
+        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath("herobrine_vessels", "obsidian_sledgehammer"), AVWeaponCapabilityPresets.OBSIDIAN_SLEDGEHAMMER);
+        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath("herobrine_vessels", "ender_slayer_scythe"), AVWeaponCapabilityPresets.ENDER_SLAYER_SCYTHE);
+        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath("herobrine_vessels", "null_weapon"), AVWeaponCapabilityPresets.NULL_WEAPON);
+        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath("herobrine_vessels", "obsidian_weapon"), AVWeaponCapabilityPresets.OBSIDIAN_WEAPON);
+        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath("herobrine_vessels", "shadow_obsidian_pillar"), AVWeaponCapabilityPresets.SHADOW_OBSIDIAN_PILLAR);
+        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath("herobrine_vessels", "shadow_obsidian_sword"), AVWeaponCapabilityPresets.SHADOW_OBSIDIAN_SWORD);
 
         weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "legendary_sword"), AVWeaponCapabilityPresets.LEGENDARY_SWORD);
         weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "blue_demon_trident"), AVWeaponCapabilityPresets.BLUE_DEMON_TRIDENT);
@@ -793,8 +795,8 @@ public class AVWeaponCapabilityPresets {
         weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "great_sword"), AVWeaponCapabilityPresets.GREAT_SWORD);
         weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "black_fire_sword"), AVWeaponCapabilityPresets.BLACK_FIRE_SWORD);
         weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "thunder_diamond_blade"), AVWeaponCapabilityPresets.THUNDER_DIAMOND_BLADE);
-        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "diamond_attractor_sword"), AVWeaponCapabilityPresets.DIAMOND_ATTRACTOR_SWORD);
-        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "diamond_blaster_sword"), AVWeaponCapabilityPresets.DIAMOND_BLASTER_SWORD);
+        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath("annoyinglib", "diamond_attractor_sword"), AVWeaponCapabilityPresets.DIAMOND_ATTRACTOR_SWORD);
+        weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath("annoyinglib", "diamond_blaster_sword"), AVWeaponCapabilityPresets.DIAMOND_BLASTER_SWORD);
         weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "hacker_sword"), AVWeaponCapabilityPresets.HACKER_SWORD);
         weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "hook_sword"), AVWeaponCapabilityPresets.HOOK_SWORD);
         weaponcapabilitypresetregistryevent.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "flanker_hook_sword"), AVWeaponCapabilityPresets.FLANKER_HOOK_SWORD);

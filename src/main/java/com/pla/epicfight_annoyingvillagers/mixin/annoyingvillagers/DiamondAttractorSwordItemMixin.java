@@ -1,6 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.mixin.annoyingvillagers;
 
-import com.pla.annoyingvillagers.item.DiamondAttractorSwordItem;
+import com.pla.annoyinglib.item.DiamondAttractorSwordItem;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVAnimations;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
 import java.util.Objects;

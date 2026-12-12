@@ -1,8 +1,8 @@
 package com.pla.epicfight_annoyingvillagers.client.engine;
 
+import com.pla.annoyinglib.init.AnnoyingLibModItems;
 import com.google.gson.JsonElement;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import com.pla.epicfight_annoyingvillagers.gameasset.AnimsAVSword;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.InteractionHand;
@@ -45,7 +45,7 @@ public class RenderDiamondBlasterSword extends RenderItemBase {
                 AvItemRenderUtil.renderItem(itemstack, livingEntityPatch, hand, poseStack, buffer, packedLight);
                 poseStack.popPose();
             } else {
-                itemstack = new ItemStack(AnnoyingVillagersModItems.DIAMOND_BLASTER_SWORD_ABILITY.get());
+                itemstack = new ItemStack(AnnoyingLibModItems.DIAMOND_BLASTER_SWORD_ABILITY.get());
                 poseStack.pushPose();
                 MathUtils.mulStack(poseStack, openmatrix4f);
                 AvItemRenderUtil.renderItem(itemstack, livingEntityPatch, hand, poseStack, buffer, packedLight);

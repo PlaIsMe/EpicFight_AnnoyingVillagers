@@ -1,8 +1,8 @@
 package com.pla.epicfight_annoyingvillagers.skill;
 
+import com.pla.herobrine_vessels.init.HerobrineVesselsModSounds;
 import com.pla.epicfight_annoyingvillagers.gameasset.AnimsDemoniacVoltageReaver;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
-import com.pla.annoyingvillagers.item.DemoniacVoltageReaverItem;
+import com.pla.herobrine_vessels.item.DemoniacVoltageReaverItem;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -108,7 +108,7 @@ public class DemoniacVoltageReaverSkill extends WeaponInnateSkill {
                 itemStack.getItem() instanceof DemoniacVoltageReaverItem
                 && !itemStack.getTag().getBoolean("SnakeAnimation")
                 && !itemStack.getTag().getBoolean("PlaySound")) {
-            container.getExecutor().getOriginal().playSound(AnnoyingVillagersModSounds.ELITE_HEROBRINE_WEAPON_SCREAMING.get(), 0.5F, 1.0F);
+            container.getExecutor().getOriginal().playSound(HerobrineVesselsModSounds.ELITE_HEROBRINE_WEAPON_SCREAMING.get(), 0.5F, 1.0F);
             itemStack.getTag().putBoolean("PlaySound", true);
         } else if (container.getStack() < 1 && itemStack.getTag() != null &&
                 itemStack.getItem() instanceof DemoniacVoltageReaverItem && itemStack.getTag().getBoolean("PlaySound")) {

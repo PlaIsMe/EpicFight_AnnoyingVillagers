@@ -1,7 +1,7 @@
 package com.pla.epicfight_annoyingvillagers.event;
 
 import com.pla.annoyingvillagers.AnnoyingVillagers;
-import com.pla.annoyingvillagers.clazz.HookDisarmLaunch;
+import com.pla.annoyinglib.clazz.HookDisarmLaunch;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVAnimations;
 import com.pla.epicfight_annoyingvillagers.gameasset.AnimsAVSword;
 import com.pla.epicfight_annoyingvillagers.util.CommonUtil;

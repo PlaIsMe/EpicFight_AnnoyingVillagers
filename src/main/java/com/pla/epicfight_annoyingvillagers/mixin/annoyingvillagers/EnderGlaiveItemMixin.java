@@ -1,7 +1,7 @@
 package com.pla.epicfight_annoyingvillagers.mixin.annoyingvillagers;
 
-import com.pla.annoyingvillagers.item.EnderGlaiveItem;
-import com.pla.annoyingvillagers.util.HerobrineUtil;
+import com.pla.herobrine_vessels.item.EnderGlaiveItem;
+import com.pla.herobrine_vessels.util.HerobrineUtil;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVSkills;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;

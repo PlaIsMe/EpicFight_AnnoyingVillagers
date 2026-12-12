@@ -1,7 +1,7 @@
 package com.pla.epicfight_annoyingvillagers.util;
 
-import com.pla.annoyingvillagers.task.DelayedTask;
-import com.pla.annoyingvillagers.util.ScreenShakeUtil;
+import com.pla.annoyinglib.task.DelayedTask;
+import com.pla.annoyinglib.util.ScreenShakeUtil;
 import com.pla.epicfight_annoyingvillagers.EpicFightAnnoyingVillagers;
 import com.pla.epicfight_annoyingvillagers.capabilities.MobStamina;
 import com.pla.epicfight_annoyingvillagers.compat.combat_evolution.CombatEvolution;

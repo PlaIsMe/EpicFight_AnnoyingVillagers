@@ -4,7 +4,11 @@ import com.pla.annoyingvillagers.entity.AngrySteveEntity;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVAnimations;
 import com.pla.epicfight_annoyingvillagers.gameasset.AnimsLegendarySword;
 import java.util.Objects;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier.Builder;
+import net.shelmarow.combat_evolution.effect.CEMobEffects;
+import yesman.epicfight.world.effect.EpicFightMobEffects;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -32,6 +36,14 @@ public abstract class AngrySteveEntityMixin {
         LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self, LivingEntityPatch.class);
         Objects.requireNonNull(patch).playAnimationSynchronized(AnimsLegendarySword.LEGENDARY_SWORD_KNOCKDOWN, 0.0F);
         ci.cancel();
+    }
+
+    @Inject(method = "tick", remap = true, at = @At("TAIL"))
+    private void tickStunImmunity(CallbackInfo ci) {
+        AngrySteveEntity steve = (AngrySteveEntity) (Object) this;
+        if (!(steve.level() instanceof ServerLevel) || !steve.isAlive()) return;
+        steve.addEffect(new MobEffectInstance(EpicFightMobEffects.STUN_IMMUNITY.get(), 3, 3));
+        steve.addEffect(new MobEffectInstance(CEMobEffects.FULL_STUN_IMMUNITY.get(), 3, 3));
     }
 
     @Inject(method = "addEpicFightAttributes", at = @At("HEAD"))

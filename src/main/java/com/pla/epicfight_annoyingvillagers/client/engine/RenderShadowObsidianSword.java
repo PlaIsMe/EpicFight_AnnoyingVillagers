@@ -1,9 +1,9 @@
 package com.pla.epicfight_annoyingvillagers.client.engine;
 
+import com.pla.herobrine_vessels.init.HerobrineVesselsModItems;
 import com.google.gson.JsonElement;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import com.pla.epicfight_annoyingvillagers.gameasset.AnimsObsidianWeapon;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.InteractionHand;
@@ -40,7 +40,7 @@ public class RenderShadowObsidianSword extends RenderItemBase {
                                  float partialTicks) {
         if (livingEntityPatch != null) {
             if (hand == InteractionHand.MAIN_HAND
-                    && livingEntityPatch.getOriginal().getMainHandItem().getItem().equals(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_SWORD.get())) {
+                    && livingEntityPatch.getOriginal().getMainHandItem().getItem().equals(HerobrineVesselsModItems.SHADOW_OBSIDIAN_SWORD.get())) {
                 OpenMatrix4f openmatrix4f = new OpenMatrix4f(this.getCorrectionMatrix(livingEntityPatch, InteractionHand.MAIN_HAND, poses));
                 AnimationPlayer animationPlayer = Objects.requireNonNull(livingEntityPatch.getAnimator().getPlayerFor(null));
                 AssetAccessor<? extends StaticAnimation> dynamicAnimation = animationPlayer.getRealAnimation();
@@ -64,7 +64,7 @@ public class RenderShadowObsidianSword extends RenderItemBase {
                         || dynamicAnimation == AnimsObsidianWeapon.SHADOW_OBSIDIAN_SWORD_DUAL_AIRSLASH
                         || dynamicAnimation == AnimsObsidianWeapon.SHADOW_OBSIDIAN_SWORD_DUAL_INNATE
                         || dynamicAnimation == AnimsObsidianWeapon.SHADOW_OBSIDIAN_PILLAR_DUAL_INNATE) {
-                    itemstack = new ItemStack(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_STRAIGHT.get());
+                    itemstack = new ItemStack(HerobrineVesselsModItems.SHADOW_OBSIDIAN_STRAIGHT.get());
                     itemstack.getOrCreateTag().putBoolean("foil", stack.isEnchanted());
                     poseStack.pushPose();
                     MathUtils.mulStack(poseStack, openmatrix4f);
@@ -79,7 +79,7 @@ public class RenderShadowObsidianSword extends RenderItemBase {
                 }
             }
             if (hand == InteractionHand.OFF_HAND
-                    && livingEntityPatch.getOriginal().getOffhandItem().getItem().equals(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_SWORD.get())) {
+                    && livingEntityPatch.getOriginal().getOffhandItem().getItem().equals(HerobrineVesselsModItems.SHADOW_OBSIDIAN_SWORD.get())) {
                 OpenMatrix4f openmatrix4f = new OpenMatrix4f(this.getCorrectionMatrix(livingEntityPatch, InteractionHand.OFF_HAND, poses));
                 AnimationPlayer animationPlayer = Objects.requireNonNull(livingEntityPatch.getAnimator().getPlayerFor(null));
                 AssetAccessor<? extends StaticAnimation> dynamicAnimation = animationPlayer.getRealAnimation();
@@ -94,8 +94,8 @@ public class RenderShadowObsidianSword extends RenderItemBase {
                         && entityState.getLevel() > 2)) {
                     itemstack = pillarSwing && dynamicAnimation == AnimsObsidianWeapon.OBSIDIAN_WEAPON_LEFT_3
                             && livingEntityPatch.getOriginal().getMainHandItem()
-                            .is(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_PILLAR.get())
-                            ? new ItemStack(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_STRAIGHT.get()) : ItemStack.EMPTY;
+                            .is(HerobrineVesselsModItems.SHADOW_OBSIDIAN_PILLAR.get())
+                            ? new ItemStack(HerobrineVesselsModItems.SHADOW_OBSIDIAN_STRAIGHT.get()) : ItemStack.EMPTY;
                     if (!itemstack.isEmpty()) {
                         itemstack.getOrCreateTag().putBoolean("foil", stack.isEnchanted());
                     }
@@ -110,7 +110,7 @@ public class RenderShadowObsidianSword extends RenderItemBase {
                         || dynamicAnimation == AnimsObsidianWeapon.SHADOW_OBSIDIAN_SWORD_DUAL_AIRSLASH
                         || dynamicAnimation == AnimsObsidianWeapon.SHADOW_OBSIDIAN_SWORD_DUAL_INNATE
                         || dynamicAnimation == AnimsObsidianWeapon.SHADOW_OBSIDIAN_PILLAR_DUAL_INNATE) {
-                    itemstack = new ItemStack(AnnoyingVillagersModItems.SHADOW_OBSIDIAN_STRAIGHT.get());
+                    itemstack = new ItemStack(HerobrineVesselsModItems.SHADOW_OBSIDIAN_STRAIGHT.get());
                     if (itemstack.getTag() != null) {
                         itemstack.getTag().putBoolean("foil", livingEntityPatch.getOriginal().getOffhandItem().isEnchanted());
                     }

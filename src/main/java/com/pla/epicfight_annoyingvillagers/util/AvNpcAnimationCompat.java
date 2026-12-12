@@ -2,7 +2,7 @@ package com.pla.epicfight_annoyingvillagers.util;
 
 import com.pla.epicfight_annoyingvillagers.EpicFightAnnoyingVillagers;
 import com.pla.epicfight_annoyingvillagers.advancedmobpatch.AdvancedMobPatch;
-import com.pla.annoyingvillagers.clazz.AVNpc;
+import com.pla.annoyinglib.clazz.AVNpc;
 
 import com.pla.epicfight_annoyingvillagers.gameasset.AVAnimations;
 import yesman.epicfight.api.animation.LivingMotions;

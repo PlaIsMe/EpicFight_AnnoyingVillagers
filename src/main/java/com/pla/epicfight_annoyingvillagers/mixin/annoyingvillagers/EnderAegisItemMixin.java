@@ -1,7 +1,7 @@
 package com.pla.epicfight_annoyingvillagers.mixin.annoyingvillagers;
 
-import com.pla.annoyingvillagers.item.EnderAegisItem;
-import com.pla.annoyingvillagers.util.HerobrineUtil;
+import com.pla.herobrine_vessels.item.EnderAegisItem;
+import com.pla.herobrine_vessels.util.HerobrineUtil;
 import com.pla.epicfight_annoyingvillagers.skill.EnderAegisSkill;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;

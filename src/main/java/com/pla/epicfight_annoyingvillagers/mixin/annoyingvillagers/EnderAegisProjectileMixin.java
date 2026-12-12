@@ -1,6 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.mixin.annoyingvillagers;
 
-import com.pla.annoyingvillagers.entity.EnderAegisProjectile;
+import com.pla.herobrine_vessels.entity.EnderAegisProjectile;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVAnimations;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;

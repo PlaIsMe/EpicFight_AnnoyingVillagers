@@ -2,7 +2,7 @@ package com.pla.epicfight_annoyingvillagers.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.pla.annoyingvillagers.entity.FloatingLookBlockEntity;
+import com.pla.annoyinglib.entity.FloatingLookBlockEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;

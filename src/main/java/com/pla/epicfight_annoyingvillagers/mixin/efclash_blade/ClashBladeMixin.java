@@ -1,10 +1,10 @@
 package com.pla.epicfight_annoyingvillagers.mixin.efclash_blade;
 
-import com.pla.annoyingvillagers.clazz.HookDisarmLaunch;
+import com.pla.annoyinglib.clazz.HookDisarmLaunch;
 import com.pla.annoyingvillagers.item.FlankerHookedSwordItem;
-import com.pla.annoyingvillagers.item.HookedDiamondSwordItem;
-import com.pla.annoyingvillagers.item.HookedGoldenSwordItem;
-import com.pla.annoyingvillagers.item.HookedIronSwordItem;
+import com.pla.annoyinglib.item.HookedDiamondSwordItem;
+import com.pla.annoyinglib.item.HookedGoldenSwordItem;
+import com.pla.annoyinglib.item.HookedIronSwordItem;
 import com.pla.efclash_blade.skill.ClashBladeSkill;
 import com.pla.epicfight_annoyingvillagers.config.EpicFightAnnoyingVillagersConfig;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVAnimations;

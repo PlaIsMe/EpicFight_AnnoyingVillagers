@@ -1,12 +1,10 @@
 package com.pla.epicfight_annoyingvillagers.gameasset;
 
-import com.pla.annoyingvillagers.entity.BlackHoleEntity;
-import com.pla.annoyingvillagers.entity.goal.NullSummonSkeletonGoal;
+import com.pla.herobrine_vessels.init.HerobrineVesselsModParticleTypes;
+import com.pla.herobrine_vessels.init.HerobrineVesselsModEntities;
+import com.pla.herobrine_vessels.entity.BlackHoleEntity;
 import com.pla.epicfight_annoyingvillagers.EpicFightAnnoyingVillagers;
-import com.pla.annoyingvillagers.entity.NullEntity;
-import com.pla.annoyingvillagers.entity.NullSkeletonEntity;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModParticleTypes;
+import com.pla.herobrine_vessels.entity.NullSkeletonEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -49,7 +47,6 @@ import yesman.epicfight.gameasset.Armatures;
 import yesman.epicfight.gameasset.EpicFightSounds;
 import yesman.epicfight.model.armature.HumanoidArmature;
 import yesman.epicfight.particle.EpicFightParticles;
-import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 import yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch;
 import yesman.epicfight.world.damagesource.EpicFightDamageSource;
 import yesman.epicfight.world.damagesource.EpicFightDamageTypeTags;
@@ -73,7 +70,6 @@ public class AnimsNullWeapon {
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> NULL_WEAPON_AIRSLASH;
     public static AnimationManager.AnimationAccessor<AntitheusShootAttackAnimation> NULL_WEAPON_SPECIAL;
     public static AnimationManager.AnimationAccessor<AttackAnimation> NULL_WEAPON_INNATE_SPECIAL;
-    public static AnimationManager.AnimationAccessor<AttackAnimation> NULL_WEAPON_SKELETON_SPAWN;
 
     public static void build(AnimationManager.AnimationBuilder builder) {
         Armatures.ArmatureAccessor<HumanoidArmature> humanoidArmature = Armatures.BIPED;
@@ -203,7 +199,7 @@ public class AnimsNullWeapon {
                         double x = r * Math.sin(phi) * Math.cos(theta);
                         double y = r * Math.sin(phi) * Math.sin(theta);
                         double z = r * Math.cos(phi);
-                        livingEntityPatch.getOriginal().level().addParticle(AnnoyingVillagersModParticleTypes.NULL.get(), (double) transformMatrix.m30 + livingEntityPatch.getOriginal().getX() + x, (double) transformMatrix.m31 + livingEntityPatch.getOriginal().getY() + y, (double) transformMatrix.m32 + livingEntityPatch.getOriginal().getZ() + z, (float) (-x * (double) 0.15F), (float) (-y * (double) 0.15F), (float) (-z * (double) 0.15F));
+                        livingEntityPatch.getOriginal().level().addParticle(HerobrineVesselsModParticleTypes.NULL.get(), (double) transformMatrix.m30 + livingEntityPatch.getOriginal().getX() + x, (double) transformMatrix.m31 + livingEntityPatch.getOriginal().getY() + y, (double) transformMatrix.m32 + livingEntityPatch.getOriginal().getZ() + z, (float) (-x * (double) 0.15F), (float) (-y * (double) 0.15F), (float) (-z * (double) 0.15F));
                     }
 
                 }, AnimationEvent.Side.CLIENT), AnimationEvent.InTimeEvent.create(1.05F, (livingEntityPatch, self, params) -> {
@@ -220,7 +216,7 @@ public class AnimsNullWeapon {
                             spawnPosition
                     ));
                     serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, spawnPosition.x, spawnPosition.y, spawnPosition.z, 48, 0.8D, 0.8D, 0.8D, 0.18D);
-                    serverLevel.sendParticles(AnnoyingVillagersModParticleTypes.NULL.get(), spawnPosition.x, spawnPosition.y, spawnPosition.z, 64, 1.4D, 1.4D, 1.4D, 0.12D);
+                    serverLevel.sendParticles(HerobrineVesselsModParticleTypes.NULL.get(), spawnPosition.x, spawnPosition.y, spawnPosition.z, 64, 1.4D, 1.4D, 1.4D, 0.12D);
                     serverLevel.playSound(null, BlockPos.containing(spawnPosition), SoundEvents.WITHER_BREAK_BLOCK, SoundSource.HOSTILE, 1.0F, 0.5F);
                 }, AnimationEvent.Side.SERVER), AnimationEvent.InTimeEvent.create(1.45F, (livingEntityPatch, self, params) -> {
                     Level level = livingEntityPatch.getOriginal().level();
@@ -317,10 +313,6 @@ public class AnimsNullWeapon {
                         .addProperty(AnimationProperty.AttackAnimationProperty.ATTACK_SPEED_FACTOR, 1.0F)
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, true)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, false)
-                        .addEvents(AnimationProperty.StaticAnimationProperty.ON_BEGIN_EVENTS,
-                                AnimationEvent.SimpleEvent.create((patch, self, params) -> {
-                                    if (patch.getOriginal() instanceof NullEntity nullEntity) nullEntity.releaseRandomNullWeapon(nullEntity.getTarget());
-                                }, AnimationEvent.Side.SERVER))
         );
 
         NULL_WEAPON_INNATE_SPECIAL = builder.nextAccessor("biped/null_weapon/null_weapon_innate_special",
@@ -341,15 +333,7 @@ public class AnimsNullWeapon {
                         .addEvents(new AnimationEvent[]{
                                 AnimationEvent.InTimeEvent.create(1.5F, (livingEntityPatch, self, p) -> {
                                     if (livingEntityPatch.getOriginal().level() instanceof ServerLevel serverLevel) {
-                                        if (livingEntityPatch.getOriginal() instanceof NullEntity nullEntity) {
-                                            NullSkeletonEntity skeleton = NullSummonSkeletonGoal.summonSkeleton(nullEntity);
-                                            if (skeleton != null) {
-                                                LivingEntityPatch<?> skeletonPatch = EpicFightCapabilities.getEntityPatch(skeleton, LivingEntityPatch.class);
-                                                if (skeletonPatch != null) skeletonPatch.playAnimationSynchronized(NULL_WEAPON_SKELETON_SPAWN, 0.0F);
-                                            }
-                                            return;
-                                        }
-                                        NullSkeletonEntity nullSkeletonEntity = new NullSkeletonEntity(AnnoyingVillagersModEntities.NULL_SKELETON.get(), serverLevel);
+                                        NullSkeletonEntity nullSkeletonEntity = new NullSkeletonEntity(HerobrineVesselsModEntities.NULL_SKELETON.get(), serverLevel);
                                         LivingEntity owner = livingEntityPatch.getOriginal();
 
                                         Vec3 forward = new Vec3(owner.getLookAngle().x, 0.0D, owner.getLookAngle().z);
@@ -378,38 +362,11 @@ public class AnimsNullWeapon {
                                                 MobSpawnType.MOB_SUMMONED,
                                                 null, null
                                         );
-                                        if (!serverLevel.addFreshEntity(nullSkeletonEntity)) return;
-                                        LivingEntityPatch<?> nullSkeletonPatch = EpicFightCapabilities.getEntityPatch(nullSkeletonEntity, LivingEntityPatch.class);
-                                        if (nullSkeletonPatch != null) {
-                                            nullSkeletonPatch.playAnimationSynchronized(NULL_WEAPON_SKELETON_SPAWN, 0.0F);
-                                        }
+                                        serverLevel.addFreshEntity(nullSkeletonEntity);
                                     }
                                 }, AnimationEvent.Side.SERVER)
                         }));
 
-        NULL_WEAPON_SKELETON_SPAWN = builder.nextAccessor("biped/null_weapon/null_weapon_skeleton_spawn",
-                accessor -> new AttackAnimation(0.1F, accessor, humanoidArmature,
-                        new AttackAnimation.Phase(0.0F, 0.65F, 0.75F, 0.8F, 0.8F, humanoidArmature.get().rootJoint, WOMWeaponColliders.PLUNDER_PERDITION),
-                        new AttackAnimation.Phase(0.8F, 1.3F, 1.4F, 1.45F, 1.45F, humanoidArmature.get().rootJoint, WOMWeaponColliders.PLUNDER_PERDITION),
-                        new AttackAnimation.Phase(1.45F, 1.75F, 1.85F, 2.3F, Float.MAX_VALUE, humanoidArmature.get().rootJoint, WOMWeaponColliders.PLUNDER_PERDITION))
-                        .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.setter(1.0F))
-                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(4.0F))
-                        .addProperty(AnimationProperty.AttackPhaseProperty.MAX_STRIKES_MODIFIER, ValueModifier.setter(20.0F))
-                        .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, WOMParticles.ANTITHEUS_PUNCH_HIT)
-                        .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, SoundEvents.WITHER_HURT)
-                        .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.HOLD)
-                        .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.setter(1.0F), 1)
-                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(4.0F), 1)
-                        .addProperty(AnimationProperty.AttackPhaseProperty.MAX_STRIKES_MODIFIER, ValueModifier.setter(20.0F), 1)
-                        .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, SoundEvents.WITHER_HURT, 1)
-                        .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, WOMParticles.ANTITHEUS_PUNCH_HIT)
-                        .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.HOLD, 1)
-                        .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.2F), 2)
-                        .addProperty(AnimationProperty.AttackPhaseProperty.MAX_STRIKES_MODIFIER, ValueModifier.setter(20.0F), 2)
-                        .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, WOMParticles.ANTITHEUS_PUNCH_HIT, 2)
-                        .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE, 2)
-                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.7F)
-                        .addProperty(AnimationProperty.AttackAnimationProperty.ATTACK_SPEED_FACTOR, 1.0F));
     }
 
     private static Vec3 getNullBlackHoleSpawnPosition(Level level, LivingEntityPatch<?> patch) {

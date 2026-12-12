@@ -1,11 +1,11 @@
 package com.pla.epicfight_annoyingvillagers.skill;
 
-import com.pla.annoyingvillagers.entity.HerobrineDragonEntity;
+import com.pla.herobrine_vessels.init.HerobrineVesselsModSounds;
+import com.pla.herobrine_vessels.init.HerobrineVesselsModEntities;
+import com.pla.herobrine_vessels.entity.HerobrineDragonEntity;
 import com.pla.epicfight_annoyingvillagers.gameasset.*;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
-import com.pla.annoyingvillagers.item.EnderSlayerScytheItem;
-import com.pla.annoyingvillagers.task.DelayedTask;
+import com.pla.herobrine_vessels.item.EnderSlayerScytheItem;
+import com.pla.annoyinglib.task.DelayedTask;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -15,7 +15,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
@@ -113,7 +112,7 @@ public class EnderSlayerScytheSkill extends WeaponInnateSkill {
 
         setSummonPending(skillContainer, true);
         skillContainer.getExecutor().playAnimationSynchronized(AnimsEnderSlayerScythe.ENDER_SLAYER_SCYTHE_INNATE, 0.0F);
-        player.playSound(AnnoyingVillagersModSounds.ELITE_HEROBRINE_WEAPON_SCREAMING.get(), 0.5F, 1.0F);
+        player.playSound(HerobrineVesselsModSounds.ELITE_HEROBRINE_WEAPON_SCREAMING.get(), 0.5F, 1.0F);
 
         new DelayedTask(SUMMON_PENDING_TIMEOUT_TICKS) {
             @Override
@@ -147,102 +146,6 @@ public class EnderSlayerScytheSkill extends WeaponInnateSkill {
     @Override
     public void onInitiate(SkillContainer container) {
         super.onInitiate(container);
-        container.getExecutor().getEventListener().addEventListener(
-                PlayerEventListener.EventType.BASIC_ATTACK_EVENT, EVENT_UUID, event -> {
-                    if (event.getPlayerPatch().isLogicalClient()) return;
-                    SkillContainer skillContainer = event.getPlayerPatch().getSkill(this);
-                    ItemStack itemStack = event.getPlayerPatch().getOriginal().getMainHandItem();
-                    ServerPlayerPatch serverPlayerPatch = skillContainer.getServerExecutor();
-                    Player player = serverPlayerPatch.getOriginal();
-
-                    if (skillContainer.isActivated()) {
-                        event.setCanceled(true);
-                        if (event.getPlayerPatch().getOriginal().getCooldowns().getCooldownPercent(itemStack.getItem(), 0) == 0
-                                && itemStack.getItem() instanceof EnderSlayerScytheItem && player.level() instanceof ServerLevel serverLevel
-                                && player.getPersistentData().hasUUID(DRAGON_UUID_TAG)) {
-                            UUID dragonId = player.getPersistentData().getUUID(DRAGON_UUID_TAG);
-                            Entity entity = serverLevel.getEntity(dragonId);
-
-                            if (entity == null) {
-                                player.getPersistentData().remove(DRAGON_UUID_TAG);
-                                return;
-                            }
-
-                            LivingEntity target = player.getLastHurtMob();
-                            if (target == null || !target.isAlive() || target == player) {
-                                target = player.getLastHurtByMob();
-                            }
-                            if (target == null || !target.isAlive() || target == player) {
-                                target = HerobrineDragonEntity.getNearestLivingEntity(player.level(), player, 48.0D);
-                            }
-                            if (entity instanceof HerobrineDragonEntity herobrineDragonEntity && target != null && target.isAlive()) {
-                                skillContainer.getExecutor().playAnimationSynchronized(AVAnimations.POINT_LEFT_HAND_TOWARD, 0.0F);
-                                LivingEntity finalTarget = target;
-                                new DelayedTask(10) {
-                                    @Override
-                                    public void run() {
-                                        herobrineDragonEntity.shootThunderBreathAtTarget(finalTarget);
-                                        ItemCooldowns cooldowns = event.getPlayerPatch().getOriginal().getCooldowns();
-                                        cooldowns.addCooldown(itemStack.getItem(), 120);
-                                    }
-                                };
-                            }
-                        }
-                    } else if (!skillContainer.isActivated() && player.isPassenger()
-                            && player.getVehicle() != null
-                            && player.getVehicle() instanceof HerobrineDragonEntity) {
-                        event.setCanceled(true);
-                        skillContainer.getExecutor().playAnimationSynchronized(Animations.SPEAR_MOUNT_ATTACK, 0.0F);
-                    }
-                }
-        );
-
-        container.getExecutor().getEventListener().addEventListener(
-                PlayerEventListener.EventType.SKILL_CAST_EVENT, EVENT_UUID, (event) -> {
-                    if (event.getPlayerPatch().isLogicalClient()) return;
-                    SkillContainer skillContainer = event.getPlayerPatch().getSkill(this);
-                    ItemStack itemStack = event.getPlayerPatch().getOriginal().getMainHandItem();
-                    ServerPlayerPatch serverPlayerPatch = skillContainer.getServerExecutor();
-                    Player player = serverPlayerPatch.getOriginal();
-                    Skill skill = event.getSkillContainer().getSkill();
-
-                    if (skillContainer.isActivated()
-                            && itemStack.getTag() != null && skill.getCategory() == SkillCategories.GUARD) {
-                        event.setCanceled(true);
-                        if (event.getPlayerPatch().getOriginal().getCooldowns().getCooldownPercent(itemStack.getItem(), 0) == 0
-                                && itemStack.getItem() instanceof EnderSlayerScytheItem && player.level() instanceof ServerLevel serverLevel
-                                && player.getPersistentData().hasUUID(DRAGON_UUID_TAG)) {
-                            UUID dragonId = player.getPersistentData().getUUID(DRAGON_UUID_TAG);
-                            Entity entity = serverLevel.getEntity(dragonId);
-
-                            if (entity == null) {
-                                player.getPersistentData().remove(DRAGON_UUID_TAG);
-                                return;
-                            }
-
-                            LivingEntity target = player.getLastHurtMob();
-                            if (target == null || !target.isAlive() || target == player) {
-                                target = player.getLastHurtByMob();
-                            }
-                            if (target == null || !target.isAlive() || target == player) {
-                                target = HerobrineDragonEntity.getNearestLivingEntity(player.level(), player, 40.0D);
-                            }
-                            ItemCooldowns cooldowns = event.getPlayerPatch().getOriginal().getCooldowns();
-                            cooldowns.addCooldown(itemStack.getItem(), 20);
-                            if (entity instanceof HerobrineDragonEntity herobrineDragonEntity && target != null && target.isAlive()) {
-                                skillContainer.getExecutor().playAnimationSynchronized(AVAnimations.POINT_LEFT_HAND_UP, 0.0F);
-                                LivingEntity finalTarget = target;
-                                new DelayedTask(10) {
-                                    @Override
-                                    public void run() {
-                                        herobrineDragonEntity.shootMeteoriteAtTarget(finalTarget);
-                                    }
-                                };
-                            }
-                        }
-                    }
-                });
-
         container.getExecutor().getEventListener().addEventListener(
                 PlayerEventListener.EventType.DODGE_SUCCESS_EVENT, EVENT_UUID, (event) -> {
                     SkillContainer skillContainer = container.getExecutor().getSkill(AVSkills.ENDER_SLAYER_SCYTHE);
@@ -300,8 +203,6 @@ public class EnderSlayerScytheSkill extends WeaponInnateSkill {
             setSummonPending(container, false);
             discardSummonedDragon(player);
         }
-        container.getExecutor().getEventListener().removeListener(PlayerEventListener.EventType.BASIC_ATTACK_EVENT, EVENT_UUID);
-        container.getExecutor().getEventListener().removeListener(PlayerEventListener.EventType.SKILL_CAST_EVENT, EVENT_UUID);
         container.getExecutor().getEventListener().removeListener(PlayerEventListener.EventType.DODGE_SUCCESS_EVENT, EVENT_UUID);
     }
 
@@ -340,7 +241,7 @@ public class EnderSlayerScytheSkill extends WeaponInnateSkill {
 
     private HerobrineDragonEntity spawnEnderDragon(Player player, ServerLevel serverLevel) {
         if (!player.isAlive()) return null;
-        HerobrineDragonEntity herobrineDragonEntity = new HerobrineDragonEntity(AnnoyingVillagersModEntities.HEROBRINE_DRAGON.get(), serverLevel);
+        HerobrineDragonEntity herobrineDragonEntity = new HerobrineDragonEntity(HerobrineVesselsModEntities.HEROBRINE_DRAGON.get(), serverLevel);
         Vec3 spawnPos = findSummonSpawnPos(serverLevel, player);
         herobrineDragonEntity.setPos(spawnPos);
         herobrineDragonEntity.setYRot(player.getYRot());

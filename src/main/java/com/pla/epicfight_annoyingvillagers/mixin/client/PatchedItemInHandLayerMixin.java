@@ -1,11 +1,11 @@
 package com.pla.epicfight_annoyingvillagers.mixin.client;
 
+import com.pla.herobrine_vessels.init.HerobrineVesselsModItems;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.pla.annoyingvillagers.client.renderer.HookGunItemRenderer;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
-import com.pla.annoyingvillagers.item.FishingRodGrappleUtil;
+import com.pla.annoyinglib.item.FishingRodGrappleUtil;
 import com.pla.annoyingvillagers.item.HookGunItem;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -94,6 +94,6 @@ public abstract class PatchedItemInHandLayerMixin {
     }
 
     private static boolean annoyingVillagers$shouldForceOffhandTransporterFragmentRender(LivingEntity livingEntity) {
-        return livingEntity.getOffhandItem().is(AnnoyingVillagersModItems.TRANSPORTER_FRAGMENT.get());
+        return livingEntity.getOffhandItem().is(HerobrineVesselsModItems.TRANSPORTER_FRAGMENT.get());
     }
 }

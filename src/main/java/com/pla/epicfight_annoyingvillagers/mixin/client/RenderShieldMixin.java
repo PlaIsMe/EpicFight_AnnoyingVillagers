@@ -2,7 +2,7 @@ package com.pla.epicfight_annoyingvillagers.mixin.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.pla.annoyingvillagers.item.EnderAegisItem;
+import com.pla.herobrine_vessels.item.EnderAegisItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.resources.model.BakedModel;
