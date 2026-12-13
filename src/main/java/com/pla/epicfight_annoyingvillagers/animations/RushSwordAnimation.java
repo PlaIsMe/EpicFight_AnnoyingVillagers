@@ -1,20 +1,14 @@
 package com.pla.epicfight_annoyingvillagers.animations;
 
-import com.pla.annoyingvillagers.AnnoyingVillagers;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
-import com.pla.annoyinglib.network.ClientboundMuteExplosionAtPos;
-import com.pla.annoyingvillagers.network.ClientboundWoopieSwordWindFx;
 import com.pla.annoyinglib.task.DelayedTask;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
-import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.PacketDistributor;
 import reascer.wom.animation.attacks.BasicMultipleAttackAnimation;
 import yesman.epicfight.api.animation.AnimationManager;
 import yesman.epicfight.api.animation.Joint;
@@ -70,16 +64,7 @@ public class RushSwordAnimation extends BasicMultipleAttackAnimation {
             return;
         }
 
-        BlockPos mutePos = BlockPos.containing(windPos);
-        AnnoyingVillagers.PACKET_HANDLER.send(
-                PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> livingEntity),
-                new ClientboundMuteExplosionAtPos(mutePos, 4)
-        );
-        livingEntity.level().explode(livingEntity, windPos.x, windPos.y, windPos.z, 2.0F, false, Level.ExplosionInteraction.NONE);
-        AnnoyingVillagers.PACKET_HANDLER.send(
-                PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> livingEntity),
-                new ClientboundWoopieSwordWindFx(windPos)
-        );
+        EpicfightUtil.spawnWoopieWindBurst(livingEntity, windPos);
 
         Vec3 dashDir = livingEntity.getLookAngle();
 

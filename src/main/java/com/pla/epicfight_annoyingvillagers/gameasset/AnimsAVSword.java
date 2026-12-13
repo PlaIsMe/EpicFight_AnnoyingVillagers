@@ -4,7 +4,7 @@ import com.pla.annoyinglib.init.AnnoyingLibModSounds;
 import com.hm.efn.gameasset.EFNAnimations;
 import com.merlin204.avalon.epicfight.animations.AvalonAttackAnimation;
 import com.merlin204.avalon.util.AvalonAnimationUtils;
-import com.pla.annoyingvillagers.AnnoyingVillagers;
+import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.epicfight_annoyingvillagers.EpicFightAnnoyingVillagers;
 import com.pla.epicfight_annoyingvillagers.animations.RushSwordAnimation;
 import com.pla.annoyingvillagers.entity.BlackFireEntity;
@@ -13,10 +13,7 @@ import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import com.pla.annoyinglib.item.DiamondAttractorSwordItem;
 import com.pla.annoyingvillagers.item.ThunderDiamondBladeItem;
 import com.pla.annoyinglib.network.ClientboundDiamondAttractorFx;
-import com.pla.annoyinglib.network.ClientboundMuteExplosionAtPos;
-import com.pla.annoyingvillagers.network.ClientboundWoopieSwordWindFx;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
-import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -93,17 +90,7 @@ public class AnimsAVSword {
                                     0.5F
                             );
                             if (windPos != null) {
-                                BlockPos mutePos = BlockPos.containing(windPos);
-                                AnnoyingVillagers.PACKET_HANDLER.send(
-                                        PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity),
-                                        new ClientboundMuteExplosionAtPos(mutePos, 4)
-                                );
-                                entity.level().explode(entity, windPos.x, windPos.y, windPos.z,
-                                        2.0F, false, Level.ExplosionInteraction.NONE);
-                                AnnoyingVillagers.PACKET_HANDLER.send(
-                                        PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity),
-                                        new ClientboundWoopieSwordWindFx(windPos)
-                                );
+                                EpicfightUtil.spawnWoopieWindBurst(entity, windPos);
                             }
                         }, AnimationEvent.Side.SERVER)
                 )
@@ -143,9 +130,7 @@ public class AnimsAVSword {
                                     Vec3 offHandPos = EpicfightUtil.getJointWithTranslation(entity, new Vec3f(0.0F, 0.0F, 0.0F), Armatures.BIPED.get().toolL, 0.0F, 0.0F);
                                     Vec3 windPos = offHandPos == null ? entity.position().add(0.0D, 0.05D, 0.0D) : new Vec3(offHandPos.x, entity.getY() + 0.05D, offHandPos.z);
 
-                                    AnnoyingVillagers.PACKET_HANDLER.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), new ClientboundMuteExplosionAtPos(BlockPos.containing(windPos), 4));
-                                    entity.level().explode(entity, windPos.x, windPos.y, windPos.z, 2.0F, false, Level.ExplosionInteraction.NONE);
-                                    AnnoyingVillagers.PACKET_HANDLER.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), new ClientboundWoopieSwordWindFx(windPos));
+                                    EpicfightUtil.spawnWoopieWindBurst(entity, windPos);
                                 }, AnimationEvent.Side.SERVER),
                                 AnimationEvent.InTimeEvent.create(0.6F, (livingEntityPatch, self, params) -> livingEntityPatch.playAnimationSynchronized(AnimsLegendarySword.LEGENDARY_SWORD_INNATE, 0.0F), AnimationEvent.Side.SERVER)
                         ));
@@ -226,7 +211,7 @@ public class AnimsAVSword {
                                                 1.0F
                                         );
 
-                                        AnnoyingVillagers.PACKET_HANDLER.send(
+                                        AnnoyingLib.PACKET_HANDLER.send(
                                                 PacketDistributor.TRACKING_ENTITY_AND_SELF.with(livingEntityPatch::getOriginal),
                                                 new ClientboundDiamondAttractorFx(entity)
                                         );

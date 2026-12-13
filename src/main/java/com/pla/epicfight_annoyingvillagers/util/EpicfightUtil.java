@@ -1,13 +1,18 @@
 package com.pla.epicfight_annoyingvillagers.util;
 
+import com.pla.annoyinglib.AnnoyingLib;
+import com.pla.annoyinglib.network.ClientboundMuteExplosionAtPos;
 import com.pla.annoyinglib.task.DelayedTask;
 import com.pla.annoyinglib.util.ScreenShakeUtil;
+import com.pla.annoyingvillagers.AnnoyingVillagers;
+import com.pla.annoyingvillagers.network.ClientboundWoopieSwordWindFx;
 import com.pla.epicfight_annoyingvillagers.EpicFightAnnoyingVillagers;
 import com.pla.epicfight_annoyingvillagers.capabilities.MobStamina;
 import com.pla.epicfight_annoyingvillagers.compat.combat_evolution.CombatEvolution;
 import com.pla.epicfight_annoyingvillagers.config.EpicFightAnnoyingVillagersConfig;
 import com.pla.epicfight_annoyingvillagers.network.ClientboundEpicFightCameraFx;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -20,6 +25,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.network.PacketDistributor;
@@ -119,6 +125,15 @@ public class EpicfightUtil {
         } else {
             livingEntityPatch.playAnimationSynchronized(Animations.BIPED_ROLL_BACKWARD, 0.0F);
         }
+    }
+
+    public static void spawnWoopieWindBurst(LivingEntity entity, Vec3 windPos) {
+        if (!(entity.level() instanceof ServerLevel level)) return;
+
+        var trackingPlayers = PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity);
+        AnnoyingLib.PACKET_HANDLER.send(trackingPlayers, new ClientboundMuteExplosionAtPos(BlockPos.containing(windPos), 4));
+        level.explode(entity, windPos.x, windPos.y, windPos.z, 2.0F, false, Level.ExplosionInteraction.NONE);
+        AnnoyingVillagers.PACKET_HANDLER.send(trackingPlayers, new ClientboundWoopieSwordWindFx(windPos));
     }
 
     public static Vec3 getJointWithTranslation(Entity entity, Vec3f translation, Joint joint, float handToTip, double yOffset) {
