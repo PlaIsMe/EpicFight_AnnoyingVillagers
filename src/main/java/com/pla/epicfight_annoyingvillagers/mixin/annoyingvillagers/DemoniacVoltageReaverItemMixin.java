@@ -47,30 +47,24 @@ public abstract class DemoniacVoltageReaverItemMixin {
     @Inject(method = "isPlayingSnakeBladeAnimation", at = @At("HEAD"), cancellable = true)
     private static void isPlayingSnakeBladeAnimation(LivingEntity livingEntity, CallbackInfoReturnable<Boolean> cir) {
         LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(livingEntity, LivingEntityPatch.class);
-        if (patch == null || patch.getAnimator() == null) {
-            cir.setReturnValue(false);
-            return;
-        }
+        if (patch == null || patch.getAnimator() == null) return;
 
         var animationPlayer = patch.getAnimator().getPlayerFor(null);
-        if (animationPlayer == null) {
-            cir.setReturnValue(false);
-            return;
-        }
+        if (animationPlayer == null) return;
 
         var dynamicAnimation = animationPlayer.getRealAnimation();
-        cir.setReturnValue(dynamicAnimation == AnimsDemoniacVoltageReaver.DEMONIAC_VOLTAGE_REAVER_INNATE
-                || dynamicAnimation == AnimsDemoniacVoltageReaver.DEMONIAC_VOLTAGE_REAVER_INNATE_SPECIAL);
-        return;
+        if (dynamicAnimation != null && (dynamicAnimation == AnimsDemoniacVoltageReaver.DEMONIAC_VOLTAGE_REAVER_INNATE
+                || dynamicAnimation == AnimsDemoniacVoltageReaver.DEMONIAC_VOLTAGE_REAVER_INNATE_SPECIAL)) {
+            cir.setReturnValue(true);
+        }
     }
 
     @Inject(method = "getToolTipPos", at = @At("HEAD"), cancellable = true)
     private static void getToolTipPos(Entity ent, float partialTicks, float handToTip, CallbackInfoReturnable<Vec3> cir) {
-        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(ent, LivingEntityPatch.class);
-        if (patch == null) {
-            cir.setReturnValue(null);
-            return;
-        }
+        // Swordsman and chain links use the attachment points supplied by Herobrine Vessels.
+        if (!(ent instanceof Player player)) return;
+        PlayerPatch<?> patch = EpicFightCapabilities.getEntityPatch(player, PlayerPatch.class);
+        if (patch == null || patch.getAnimator() == null || patch.getArmature() == null) return;
 
         OpenMatrix4f joint = patch.getArmature()
                 .getBoundTransformFor(patch.getAnimator().getPose(partialTicks), Armatures.BIPED.get().toolR);
@@ -78,7 +72,7 @@ public abstract class DemoniacVoltageReaverItemMixin {
         OpenMatrix4f localOffset = new OpenMatrix4f().translate(new Vec3f(0.0F, 0.0F, -handToTip));
         OpenMatrix4f.mul(joint, localOffset, joint);
 
-        float yawRad = (float) -Math.toRadians(((LivingEntity) ent).yBodyRotO + 180.0F);
+        float yawRad = (float) -Math.toRadians(player.yBodyRotO + 180.0F);
         OpenMatrix4f worldYaw = new OpenMatrix4f().rotate(yawRad, new Vec3f(0.0F, 1.0F, 0.0F));
         OpenMatrix4f.mul(worldYaw, joint, joint);
 
@@ -88,6 +82,5 @@ public abstract class DemoniacVoltageReaverItemMixin {
                 joint.m32 + ent.getZ()
         ));
 
-        return;
     }
 }

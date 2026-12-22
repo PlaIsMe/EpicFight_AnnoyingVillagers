@@ -1,7 +1,6 @@
 package com.pla.epicfight_annoyingvillagers.mixin;
 
 import com.pla.herobrine_vessels.entity.SnakeBladeEntity;
-import com.pla.herobrine_vessels.item.DemoniacVoltageReaverItem;
 import com.pla.epicfight_annoyingvillagers.gameasset.AVAnimations;
 import com.pla.epicfight_annoyingvillagers.gameasset.AnimsDemoniacVoltageReaver;
 import com.pla.epicfight_annoyingvillagers.util.EpicfightUtil;
@@ -40,22 +39,18 @@ public abstract class SnakeBladeEntityMixin {
         ci.cancel();
     }
 
-    @Inject(method = "cancelAnimation", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "cancelAnimation", at = @At("TAIL"))
     private void cancelAnimation(Entity creator, CallbackInfo ci) {
-        ci.cancel();
-        // Retraction also ticks on clients. Only the server may finish the cast
-        // and synchronize IDLE_BREAK, for both players and Swordsman Herobrine.
         if (creator == null || creator.level().isClientSide()) return;
 
         LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(creator, LivingEntityPatch.class);
-        if (patch != null && patch.getAnimator().getPlayerFor(null) != null) {
-            var animation = patch.getAnimator().getPlayerFor(null).getRealAnimation();
-            if (animation == AnimsDemoniacVoltageReaver.DEMONIAC_VOLTAGE_REAVER_INNATE || animation == AnimsDemoniacVoltageReaver.DEMONIAC_VOLTAGE_REAVER_INNATE_SPECIAL) {
-                patch.playAnimationSynchronized(AVAnimations.IDLE_BREAK, 0.0F);
-            }
-        }
-        if (creator instanceof LivingEntity livingEntity) {
-            DemoniacVoltageReaverItem.releaseSnakeProfileAttackLock(livingEntity);
+        if (patch == null || patch.getAnimator() == null) return;
+        var animationPlayer = patch.getAnimator().getPlayerFor(null);
+        if (animationPlayer == null) return;
+        var animation = animationPlayer.getRealAnimation();
+        if (animation != null && (animation == AnimsDemoniacVoltageReaver.DEMONIAC_VOLTAGE_REAVER_INNATE
+                || animation == AnimsDemoniacVoltageReaver.DEMONIAC_VOLTAGE_REAVER_INNATE_SPECIAL)) {
+            patch.playAnimationSynchronized(AVAnimations.IDLE_BREAK, 0.0F);
         }
     }
 }
